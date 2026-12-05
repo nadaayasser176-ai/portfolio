@@ -326,7 +326,7 @@ video.mini{mix-blend-mode:multiply}
 @media (max-width:640px){
   .portrait{display:none}
   .mini.tm{height:auto;width:min(80vw,360px)}
-  canvas.mini.tm{width:min(58vw,260px);animation:none}
+  canvas.mini.tm{width:min(58vw,260px);animation:none;-webkit-mask-image:none;mask-image:none;mix-blend-mode:normal}
   .mini.realc{height:auto;width:min(72vw,320px);filter:none;animation:none}
   .swap{display:none}
   .mini{display:block;height:46vh;width:auto;margin:6px auto 18px;filter:drop-shadow(0 20px 30px rgba(58,29,63,.2));animation:breathe 5.5s ease-in-out infinite}
@@ -723,12 +723,18 @@ addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',()
    when you stop scrolling she stops on that frame. After the last clip she holds her last pose. */
 if(DATA.walk){ document.body.classList.add('walk');
   const W=DATA.walk, total=W.clips.reduce((a,b)=>a+b,0), starts=[]; W.clips.reduce((a,n,i)=>(starts[i]=a,a+n),0);
-  const fr=Array.from({length:total},(_,i)=>{const im=new Image(); im.decoding='async'; im.src=W.prefix+String(i+1).padStart(3,'0')+'.webp'; return im;});
+  const fr=Array.from({length:total},()=>new Image()), order=[];
+  [12,4,1].forEach(st=>{ for(let i=0;i<total;i+=st) if(!order.includes(i)) order.push(i); }); if(!order.includes(total-1)) order.splice(1,0,total-1);
+  let q=0; const next=()=>{ if(q>=order.length) return; const i=order[q++], im=fr[i]; im.onload=im.onerror=next; im.src=W.prefix+String(i+1).padStart(3,'0')+'.webp'; };
+  for(let k=0;k<6;k++) next();   /* 6 downloads at a time, the most useful frames first */
+  const ready=i=>fr[i].complete&&fr[i].naturalWidth>0;
   const PX={hero:74,about:25,work:79,gallery:22,reels:87,clients:79,journey:22,toolkit:70,awards:22,contact:77};
   const clipF=(k,t)=> k<W.clips.length ? starts[k]+t*(W.clips[k]-1) : total-1;
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   const big=$('#portrait .walkc'), bx=big.getContext('2d'), pt=$('#portrait');
-  const draw=(cv,i)=>{ i=Math.max(0,Math.min(total-1,Math.round(i))); if(cv._f===i) return; const im=fr[i]; if(!im.complete||!im.naturalWidth) return; cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height); cv._f=i; };
+  const draw=(cv,i)=>{ i=Math.max(0,Math.min(total-1,Math.round(i)));
+    let j=-1; for(let d=0; d<total; d++){ if(i-d>=0&&ready(i-d)){j=i-d;break;} if(i+d<total&&ready(i+d)){j=i+d;break;} }   /* not loaded yet: show the nearest frame that is */
+    if(j<0 || cv._f===j) return; cv.getContext('2d').drawImage(fr[j],0,0,cv.width,cv.height); cv._f=j; };
   let cf=0, cx=74, cs=1;
   function goal(){ const y=scrollY; let i=0; while(i<secs.length-1 && secs[i+1].offsetTop<=y+1) i++;
     const s=secs[i], n=secs[i+1]; const t=n ? Math.max(0,Math.min(1,(y-(n.offsetTop-innerHeight))/innerHeight)) : 0;   /* she moves during the last screen before the next section */
@@ -744,7 +750,6 @@ if(DATA.walk){ document.body.classList.add('walk');
       const t=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight*.7)));   /* phone: she does this section's move as it scrolls in */
       const g=clipF(k,t); cv._c = cv._c==null ? g : cv._c+(g-cv._c)*.14; draw(cv,cv._c); });
     requestAnimationFrame(walkLoop); })();
-  fr[0].onload=()=>{ draw(big,0); };
 }
 
 /* journey: scroll drives the timeline, the year rolls up one by one */
