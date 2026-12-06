@@ -351,6 +351,8 @@ video.mini{mix-blend-mode:multiply}
   #contact img.mereal{position:relative;right:auto;top:auto;transform:rotate(2deg);width:min(70vw,300px);margin:20px auto 0}
   .split{display:flex;gap:2vw;align-items:flex-start;margin-bottom:14px}
   .splitT{display:block;flex:1;min-width:0;padding-top:6px}
+  .split.flip{flex-direction:row-reverse}
+  .split.flip .splitT{text-align:right}
   .splitT .display{font-size:min(9.4vw,44px);line-height:1.02}
   .splitT p{font-size:14px}
   .walkway{display:block;position:relative;flex:0 0 44vw;height:calc(44vw*1.64 + 24vh)}
@@ -689,7 +691,7 @@ $('#hero .L').insertAdjacentHTML('afterbegin', MINI);
 const WALK = DATA.walk ? `<div class="walkway">${TMINI}</div>` : TMINI;   /* phone: she walks down the page with you */
 ['#about .R','.work-intro','#gallery .R','#reels .L','#clients .L','#journey .R','#awards .R'].forEach(s => { const el=$(s); if(!el) return;
   /* phone: split screen, the words on the left and her on the right */
-  const sp=document.createElement('div'); sp.className='split'; const st=document.createElement('div'); st.className='splitT';
+  const sp=document.createElement('div'); sp.className='split'+(document.querySelectorAll('.split').length%2?' flip':'');   /* sides alternate, so she crosses the page */ const st=document.createElement('div'); st.className='splitT';
   const first=el.querySelector(':scope > .label')||el.firstElementChild; el.insertBefore(sp,first);
   let n=first; while(n && (n.matches('.label,h2,p,.work-intro *'))){ const nx=n.nextElementSibling; st.appendChild(n); n=nx; if(n && !n.matches('p')) { if(st.querySelector('h2')) break; } }
   sp.appendChild(st); sp.insertAdjacentHTML('beforeend', WALK); });
