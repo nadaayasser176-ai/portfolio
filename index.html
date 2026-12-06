@@ -87,6 +87,7 @@ body.walk .portrait .real img{object-fit:cover;border-radius:28px;box-shadow:0 3
 .mini.realc{object-fit:cover;border-radius:24px;aspect-ratio:3/4;box-shadow:0 24px 44px -18px rgba(58,29,63,.45)}
 .mini.solo{transition:opacity .45s}.mini.solo.away{opacity:0}
 .walkway{display:contents}
+.lane-band{display:none}
 .split,.splitT{display:contents}
 #toolkit img.meorb{display:block;position:absolute;left:70%;top:46%;transform:translate(-50%,-50%);height:min(74vh,640px);width:auto;z-index:8;margin:0;filter:drop-shadow(0 26px 30px rgba(120,40,110,.25));animation:none;pointer-events:none}
 #contact img.mereal{display:block;position:absolute;right:7vw;top:50%;transform:translateY(-50%) rotate(3deg);width:min(25vw,46vh);height:auto;aspect-ratio:720/930;object-fit:cover;border-radius:28px;border:10px solid #fff;box-shadow:0 34px 60px -24px rgba(58,29,63,.5);z-index:9;margin:0;filter:none;animation:none}
@@ -327,10 +328,11 @@ video.mini{mix-blend-mode:multiply}
 
 /* phone: Nada appears inside each section instead of floating */
 @media (max-width:640px){
-  .portrait{display:block;bottom:1.5vh;z-index:7}   /* phone: she walks with you, fixed on screen like desktop */
-  body.walk{--pw:38vw} body.walk.toon{--pw:38vw}
-  .walkway canvas.mini.tm{visibility:hidden}
-  #hero .mini.realc{display:none}
+  .portrait{display:none}
+  /* phone: an empty lane above each section's words: she walks across it, then comes down beside the text */
+  .lane-band{display:none}
+  .walkway{overflow:visible}
+  .walkway canvas.mini.tm{position:relative;z-index:6;will-change:transform}
   .mini.tm{height:auto;width:min(80vw,360px)}
   canvas.mini.tm{width:min(88vw,400px);margin:0 auto 4px;animation:none;filter:none;-webkit-mask-image:none;mask-image:none}
   /* reels: a swipe row, every phone fully visible */
@@ -342,7 +344,7 @@ video.mini{mix-blend-mode:multiply}
   .swap{display:none}
   .mini{display:block;height:46vh;width:auto;margin:6px auto 18px;filter:drop-shadow(0 20px 30px rgba(58,29,63,.2));animation:breathe 5.5s ease-in-out infinite}
   .L,.R,#hero .L,#toolkit .L,.project{max-width:100%;margin-left:0}
-  section{padding:90px 6vw 60px;min-height:auto}
+  section{padding:64px 5vw 36px;min-height:auto}
   #hero .giant{position:relative;right:auto;top:auto;font-size:27vw;align-self:center;margin-top:18px}
   .project{min-height:auto;padding:50px 0}
   .fan{height:min(52vh,88vw);margin:0 4vw}   /* the three phones fit inside the screen, nothing cropped */
@@ -352,13 +354,13 @@ video.mini{mix-blend-mode:multiply}
   .orbit span{font-size:11px;padding:6px 11px}
   #toolkit img.meorb{position:relative;left:auto;top:auto;transform:none;height:auto;width:min(78vw,340px);margin:10px auto 0;z-index:5}
   #contact img.mereal{position:relative;right:auto;top:auto;transform:rotate(2deg);width:min(70vw,300px);margin:20px auto 0}
-  .split{display:flex;gap:2vw;align-items:flex-start;margin-bottom:14px}
-  .splitT{display:block;flex:1;min-width:0;padding-top:6px}
+  .split{display:flex;gap:1vw;align-items:stretch;margin-bottom:10px}
+  .splitT{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0;padding:6px 0}
   .split.flip{flex-direction:row-reverse}
   .split.flip .splitT{text-align:right}
   .splitT .display{font-size:min(9.4vw,44px);line-height:1.02}
   .splitT p{font-size:14px}
-  .walkway{display:block;position:relative;flex:0 0 40vw;height:calc(38vw*1.64)}
+  .walkway{display:block;position:relative;flex:0 0 44vw;min-height:calc(44vw*1.64 + 30vh)}
   .split .walkway canvas.mini.tm{width:100%;margin:0}
   .walkway canvas.mini.tm{margin:0 auto;will-change:transform}
   .pol{width:calc((100% - 22px)/2)}
@@ -697,7 +699,7 @@ const WALK = DATA.walk ? `<div class="walkway">${TMINI}</div>` : TMINI;   /* pho
   const sp=document.createElement('div'); sp.className='split'+(document.querySelectorAll('.split').length%2?' flip':'');   /* sides alternate, so she crosses the page */ const st=document.createElement('div'); st.className='splitT';
   const first=el.querySelector(':scope > .label')||el.firstElementChild; el.insertBefore(sp,first);
   let n=first; while(n && (n.matches('.label,h2,p,.work-intro *'))){ const nx=n.nextElementSibling; st.appendChild(n); n=nx; if(n && !n.matches('p')) { if(st.querySelector('h2')) break; } }
-  sp.appendChild(st); sp.insertAdjacentHTML('beforeend', WALK); });
+  sp.appendChild(st); sp.insertAdjacentHTML('beforeend', WALK); sp.insertAdjacentHTML('beforebegin','<div class="lane-band" aria-hidden="true"></div>'); });
 $('#orbit').insertAdjacentHTML('beforebegin', `<img class="mini solo meorb" src="${IM('me-orbit')}" alt="${esc(DATA.fullName)} cartoon">`);   /* the skills orbit around her */
 $('#contact .bottom').insertAdjacentHTML('beforebegin', `<img class="mini solo mereal" src="${IM('me-contact')}" alt="${esc(DATA.fullName)}">`);   /* a real photo to say hi */
 
@@ -790,18 +792,24 @@ if(DATA.walk){ document.body.classList.add('walk');
     PX = innerWidth>640 ? PXD : PXM;
     { const g=goal(); cf+=(g.f-cf)*.14; cx+=(g.x-cx)*.14; if(Math.abs(g.f-cf)<.04) cf=g.f;
       const mid=secs.find(x=>{const b=x.getBoundingClientRect(); return b.top<=innerHeight*.5&&b.bottom>innerHeight*.5;}); pt.style.opacity=(mid&&(mid.id==='toolkit'||mid.id==='contact'))?0:''; if(innerWidth>640) pt.style.bottom='';
-      if(innerWidth<=640){   /* phone: she walks to the free space beside the words that are on screen, and follows them as you scroll */
-        let spot=null, sv=0; document.querySelectorAll('.walkway').forEach(w=>{ const r=w.getBoundingClientRect(), v=Math.min(r.bottom,innerHeight)-Math.max(r.top,70); if(v>sv){sv=v;spot=r;} });
-        const on=spot&&sv>60&&!(mid&&(mid.id==='toolkit'||mid.id==='contact'));
-        if(on){ const gx=(spot.left+spot.width/2)/innerWidth*100, gb=innerHeight-spot.bottom; cx+=(gx-cx)*.12; pt._b=pt._b==null?gb:pt._b+(gb-pt._b)*.3; pt.style.bottom=pt._b.toFixed(1)+'px'; }
-        pt.style.opacity=on?'':0; cs=1; }
       cs+=(g.s-cs)*.14; pt.style.left=cx.toFixed(2)+'vw'; pt.style.transform=`translateX(-50%) scale(${cs.toFixed(3)})`; draw(big,cf); }
     if(innerWidth<=640){ let best=null, bv=0; document.querySelectorAll('.mini.solo').forEach(m=>{ const r=m.getBoundingClientRect(), v=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)); if(v>bv){bv=v;best=m;} });
+      if(best&&best.closest('.walkway')){ document.querySelectorAll('.walkway').forEach(w=>{ const r=w.getBoundingClientRect(); if(r.top<innerHeight*.9&&r.bottom>innerHeight*.15) best=w.querySelector('canvas'); }); }   /* she moves on to the next lane as soon as it comes up, and walks in */
       document.querySelectorAll('.mini.solo').forEach(m=>m.classList.toggle('away', m!==best)); }   /* phone: only one of her on screen at a time */
-    if(false) document.querySelectorAll('canvas.mini.tm').forEach((cv,k)=>{ const wk=cv.parentNode.classList.contains('walkway'), r=(wk?cv.parentNode:cv).getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
-      if(wk){ const p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height-cv.offsetHeight))); cv.style.transform=`translateY(${((r.height-cv.offsetHeight)*p).toFixed(1)}px)`; }   /* she walks down the page with you, never parked */
-      const t=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height*.8)));   /* phone: she walks with you down her stretch of the page, frames follow the scroll */
-      const g=clipF(k,t); cv._c = cv._c==null ? g : cv._c+(g-cv._c)*.14; draw(cv,cv._c); });
+    if(innerWidth<=640){
+      document.querySelectorAll('.walkway').forEach((w,k)=>{ const cv=w.querySelector('canvas'), R=w.getBoundingClientRect(), h=cv.offsetHeight;
+        if(R.bottom<-50||R.top>innerHeight+50) return;
+        /* her lane is her own column beside the words. First she walks down it (real steps, legs moving with your scroll),
+           then at the bottom she does this section's action */
+        const p=Math.max(0,Math.min(1,(innerHeight*.9-R.top)/(R.height+innerHeight*.2)));
+        const WALKP=.6, travel=Math.max(0,R.height-h), wp=Math.min(1,p/WALKP);
+        const y=travel*(wp<.5?2*wp*wp:1-Math.pow(-2*wp+2,2)/2);
+        cv._y=cv._y==null?y:cv._y+(y-cv._y)*.3;
+        cv.style.transform=`translateY(${cv._y.toFixed(1)}px)`;
+        let g;
+        if(p<WALKP){ cv._d=(cv._d||0)+Math.abs(y-(cv._py==null?y:cv._py)); const n=Math.floor(cv._d/3)%88; g=511+(n<44?n:87-n); }   /* walk cycle: one frame every 3px she moves */
+        else g=clipF(k,(p-WALKP)/(1-WALKP));
+        cv._py=y; draw(cv,g); }); }
     requestAnimationFrame(walkLoop); })();
 }
 
