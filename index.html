@@ -327,7 +327,10 @@ video.mini{mix-blend-mode:multiply}
 
 /* phone: Nada appears inside each section instead of floating */
 @media (max-width:640px){
-  .portrait{display:none}
+  .portrait{display:block;bottom:1.5vh;z-index:7}   /* phone: she walks with you, fixed on screen like desktop */
+  body.walk{--pw:38vw} body.walk.toon{--pw:38vw}
+  .walkway canvas.mini.tm{visibility:hidden}
+  #hero .mini.realc{display:none}
   .mini.tm{height:auto;width:min(80vw,360px)}
   canvas.mini.tm{width:min(88vw,400px);margin:0 auto 4px;animation:none;filter:none;-webkit-mask-image:none;mask-image:none}
   /* reels: a swipe row, every phone fully visible */
@@ -355,7 +358,7 @@ video.mini{mix-blend-mode:multiply}
   .split.flip .splitT{text-align:right}
   .splitT .display{font-size:min(9.4vw,44px);line-height:1.02}
   .splitT p{font-size:14px}
-  .walkway{display:block;position:relative;flex:0 0 44vw;height:calc(44vw*1.64 + 24vh)}
+  .walkway{display:block;position:relative;flex:0 0 40vw;height:calc(38vw*1.64)}
   .split .walkway canvas.mini.tm{width:100%;margin:0}
   .walkway canvas.mini.tm{margin:0 auto;will-change:transform}
   .pol{width:calc((100% - 22px)/2)}
@@ -515,7 +518,7 @@ const DATA = {
   /* cartoon of you: frames from far-left to far-right (face-00 … face-24) — her face follows the mouse */
   toon: { prefix:"face-", count:25 },
   /* one continuous shot of the cartoon, played by scroll: clip k = from section k to section k+1 (frames in walk/) */
-  walk: { prefix:"walk/f-", clips:[95,95,95] },
+  walk: { prefix:"walk/f-", clips:[95,95,95,95,95,95,1,95] },   /* one clip per section: walk in, laptop, phone app, tablet, ring light, likes, journey, (toolkit), trophy */
   photoVideo: "",          /* e.g. "nada-move.mp4" — a white-background clip of you; plays instead of the photo */
   /* your reels & videos: video file (in work/), optional poster image, title, and a line */
   reels: [
@@ -761,26 +764,41 @@ if(DATA.walk){ document.body.classList.add('walk');
   let q=0; const next=()=>{ if(q>=order.length) return; const i=order[q++], im=fr[i]; im.onload=im.onerror=next; im.src=W.prefix+String(i+1).padStart(3,'0')+'.webp'; };
   for(let k=0;k<6;k++) next();   /* 6 downloads at a time, the most useful frames first */
   const ready=i=>fr[i].complete&&fr[i].naturalWidth>0;
-  const PX={hero:74,about:25,work:79,gallery:22,reels:87,clients:79,journey:22,toolkit:70,awards:22,contact:77};
+  const PXD={hero:74,about:25,work:79,gallery:22,reels:81,clients:79,journey:22,toolkit:70,awards:22,contact:77};
+  const PXM={hero:80,about:80,work:20,gallery:80,reels:20,clients:80,journey:20,toolkit:50,awards:80,contact:50};   /* phone: she crosses to the empty side of each section */
+  let PX=PXD;
   const clipF=(k,t)=> k<W.clips.length ? starts[k]+t*(W.clips[k]-1) : total-1;
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   const big=$('#portrait .walkc'), bx=big.getContext('2d'), pt=$('#portrait');
   const draw=(cv,i)=>{ i=Math.max(0,Math.min(total-1,Math.round(i)));
     let j=-1; for(let d=0; d<total; d++){ if(i-d>=0&&ready(i-d)){j=i-d;break;} if(i+d<total&&ready(i+d)){j=i+d;break;} }   /* not loaded yet: show the nearest frame that is */
     if(j<0 || cv._f===j) return; const g=cv.getContext('2d'); g.clearRect(0,0,cv.width,cv.height); g.drawImage(fr[j],0,0,cv.width,cv.height); cv._f=j; };
-  let cf=0, cx=74, cs=1;
+  let cf=0, cx=74, cs=1, tov=false, tAt=0;
+  /* phone: no words ever sit on her. If any text is where she stands, she steps out until it has passed */
+  const textOver=()=>{ const now=performance.now(); if(now-tAt<150) return tov; tAt=now;
+    const r=pt.getBoundingClientRect(); tov=false;
+    for(let i=1;i<=4&&!tov;i++) for(let j=1;j<=7&&!tov;j++){ const x=r.left+r.width*(.15+.7*i/5), y=r.top+r.height*(.05+.9*j/8); if(y<0||y>innerHeight||x<0||x>innerWidth) continue;
+      const el=document.elementFromPoint(x,y); if(!el||el.closest('#portrait,header,.progress')) continue;
+      if([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||el.matches('img:not(.meorb),video,canvas:not(.walkc),button,.phone,.fan,.cf figure,.pol,.acct')) tov=true; }
+    return tov; };
   function goal(){ const y=scrollY; let i=0; while(i<secs.length-1 && secs[i+1].offsetTop<=y+1) i++;
     const s=secs[i], n=secs[i+1]; const t=n ? Math.max(0,Math.min(1,(y-(n.offsetTop-innerHeight))/innerHeight)) : 0;   /* she moves during the last screen before the next section */
     const a=PX[s.id]??74, b=n?(PX[n.id]??a):a;
     const sc=k=>k>W.clips.length?.7:1, sa=sc(i), sb=n?sc(i+1):sa;   /* sections without their own clip yet: smaller, so she never covers the work */
     return {f:clipF(i,t), x:a+(b-a)*ease(t), s:sa+(sb-sa)*ease(t)}; }
   (function walkLoop(){
-    if(innerWidth>640){ const g=goal(); cf+=(g.f-cf)*.14; cx+=(g.x-cx)*.14; if(Math.abs(g.f-cf)<.04) cf=g.f;
-      const mid=secs.find(x=>{const b=x.getBoundingClientRect(); return b.top<=innerHeight*.5&&b.bottom>innerHeight*.5;}); pt.style.opacity=mid&&(mid.id==='toolkit'||mid.id==='contact')?0:'';
+    PX = innerWidth>640 ? PXD : PXM;
+    { const g=goal(); cf+=(g.f-cf)*.14; cx+=(g.x-cx)*.14; if(Math.abs(g.f-cf)<.04) cf=g.f;
+      const mid=secs.find(x=>{const b=x.getBoundingClientRect(); return b.top<=innerHeight*.5&&b.bottom>innerHeight*.5;}); pt.style.opacity=(mid&&(mid.id==='toolkit'||mid.id==='contact'))?0:''; if(innerWidth>640) pt.style.bottom='';
+      if(innerWidth<=640){   /* phone: she walks to the free space beside the words that are on screen, and follows them as you scroll */
+        let spot=null, sv=0; document.querySelectorAll('.walkway').forEach(w=>{ const r=w.getBoundingClientRect(), v=Math.min(r.bottom,innerHeight)-Math.max(r.top,70); if(v>sv){sv=v;spot=r;} });
+        const on=spot&&sv>60&&!(mid&&(mid.id==='toolkit'||mid.id==='contact'));
+        if(on){ const gx=(spot.left+spot.width/2)/innerWidth*100, gb=innerHeight-spot.bottom; cx+=(gx-cx)*.12; pt._b=pt._b==null?gb:pt._b+(gb-pt._b)*.3; pt.style.bottom=pt._b.toFixed(1)+'px'; }
+        pt.style.opacity=on?'':0; cs=1; }
       cs+=(g.s-cs)*.14; pt.style.left=cx.toFixed(2)+'vw'; pt.style.transform=`translateX(-50%) scale(${cs.toFixed(3)})`; draw(big,cf); }
-    else { let best=null, bv=0; document.querySelectorAll('.mini.solo').forEach(m=>{ const r=m.getBoundingClientRect(), v=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)); if(v>bv){bv=v;best=m;} });
+    if(innerWidth<=640){ let best=null, bv=0; document.querySelectorAll('.mini.solo').forEach(m=>{ const r=m.getBoundingClientRect(), v=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)); if(v>bv){bv=v;best=m;} });
       document.querySelectorAll('.mini.solo').forEach(m=>m.classList.toggle('away', m!==best)); }   /* phone: only one of her on screen at a time */
-    if(innerWidth<=640) document.querySelectorAll('canvas.mini.tm').forEach((cv,k)=>{ const wk=cv.parentNode.classList.contains('walkway'), r=(wk?cv.parentNode:cv).getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    if(false) document.querySelectorAll('canvas.mini.tm').forEach((cv,k)=>{ const wk=cv.parentNode.classList.contains('walkway'), r=(wk?cv.parentNode:cv).getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
       if(wk){ const p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height-cv.offsetHeight))); cv.style.transform=`translateY(${((r.height-cv.offsetHeight)*p).toFixed(1)}px)`; }   /* she walks down the page with you, never parked */
       const t=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height*.8)));   /* phone: she walks with you down her stretch of the page, frames follow the scroll */
       const g=clipF(k,t); cv._c = cv._c==null ? g : cv._c+(g-cv._c)*.14; draw(cv,cv._c); });
