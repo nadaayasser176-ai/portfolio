@@ -78,7 +78,7 @@ body.walk .portrait{transition:width .9s,opacity .5s}
 body.walk.toon{--pw:min(60vh,40vw);--ar:.61}
 body.walk .portrait .tilt{transform:perspective(1100px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
 body.walk .portrait .body{animation:none}
-.walkc{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;   /* white turns see-through: no box behind her */
+.walkc{position:absolute;inset:0;width:100%;height:100%;   /* frames are transparent: no box behind her */
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 canvas.mini.tm{aspect-ratio:432/708;height:auto;position:relative}
 /* the real photo first: a normal photo card with its background, then it turns into the cartoon */
@@ -87,6 +87,7 @@ body.walk .portrait .real img{object-fit:cover;border-radius:28px;box-shadow:0 3
 .mini.realc{object-fit:cover;border-radius:24px;aspect-ratio:3/4;box-shadow:0 24px 44px -18px rgba(58,29,63,.45)}
 .mini.solo{transition:opacity .45s}.mini.solo.away{opacity:0}
 .walkway{display:contents}
+.split,.splitT{display:contents}
 #toolkit img.meorb{display:block;position:absolute;left:70%;top:46%;transform:translate(-50%,-50%);height:min(74vh,640px);width:auto;z-index:8;margin:0;filter:drop-shadow(0 26px 30px rgba(120,40,110,.25));animation:none;pointer-events:none}
 #contact img.mereal{display:block;position:absolute;right:7vw;top:50%;transform:translateY(-50%) rotate(3deg);width:min(25vw,46vh);height:auto;aspect-ratio:720/930;object-fit:cover;border-radius:28px;border:10px solid #fff;box-shadow:0 34px 60px -24px rgba(58,29,63,.5);z-index:9;margin:0;filter:none;animation:none}
 /* real photo first, then the cartoon; the cartoon looks toward the mouse */
@@ -328,7 +329,7 @@ video.mini{mix-blend-mode:multiply}
 @media (max-width:640px){
   .portrait{display:none}
   .mini.tm{height:auto;width:min(80vw,360px)}
-  canvas.mini.tm{width:min(88vw,400px);margin:0 auto 4px;animation:none;filter:none;-webkit-mask-image:none;mask-image:none;mix-blend-mode:multiply}
+  canvas.mini.tm{width:min(88vw,400px);margin:0 auto 4px;animation:none;filter:none;-webkit-mask-image:none;mask-image:none}
   /* reels: a swipe row, every phone fully visible */
   .reels{height:auto;display:flex;justify-content:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 19vw 26px;margin:0 -6vw;perspective:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .reels::-webkit-scrollbar{display:none}
@@ -341,12 +342,19 @@ video.mini{mix-blend-mode:multiply}
   section{padding:90px 6vw 60px;min-height:auto}
   #hero .giant{position:relative;right:auto;top:auto;font-size:27vw;align-self:center;margin-top:18px}
   .project{min-height:auto;padding:50px 0}
-  .fan{height:min(58vh,110vw)}
+  .fan{height:min(52vh,88vw);margin:0 4vw}   /* the three phones fit inside the screen, nothing cropped */
+  .fan img:nth-child(1){transform:translateX(-50%) translateX(-40%) rotate(-9deg) scale(.84)}
+  .fan img:nth-child(3){transform:translateX(-50%) translateX(40%) rotate(9deg) scale(.84)}
   .cf{height:min(70vh,120vw)} .cf figure{width:62vw}
   .orbit span{font-size:11px;padding:6px 11px}
   #toolkit img.meorb{position:relative;left:auto;top:auto;transform:none;height:auto;width:min(78vw,340px);margin:10px auto 0;z-index:5}
   #contact img.mereal{position:relative;right:auto;top:auto;transform:rotate(2deg);width:min(70vw,300px);margin:20px auto 0}
-  .walkway{display:block;position:relative;height:calc(min(88vw,400px)*1.64 + 38vh)}
+  .split{display:flex;gap:2vw;align-items:flex-start;margin-bottom:14px}
+  .splitT{display:block;flex:1;min-width:0;padding-top:6px}
+  .splitT .display{font-size:min(9.4vw,44px);line-height:1.02}
+  .splitT p{font-size:14px}
+  .walkway{display:block;position:relative;flex:0 0 44vw;height:calc(44vw*1.64 + 24vh)}
+  .split .walkway canvas.mini.tm{width:100%;margin:0}
   .walkway canvas.mini.tm{margin:0 auto;will-change:transform}
   .pol{width:calc((100% - 22px)/2)}
   .pol.wide{width:100%;max-width:none}
@@ -679,7 +687,12 @@ document.querySelectorAll('section .label b').forEach((b,i)=>b.textContent=`(${S
 const TMINI = DATA.walk ? `<canvas class="mini tm walkc solo" width="432" height="708" aria-label="${esc(DATA.fullName)} cartoon"></canvas>` : DATA.toon ? `<img class="mini tm" src="${IM(DATA.toon.prefix+String(DATA.toon.count>>1).padStart(2,'0'))}" alt="${esc(DATA.fullName)} cartoon">` : MINI;
 $('#hero .L').insertAdjacentHTML('afterbegin', MINI);
 const WALK = DATA.walk ? `<div class="walkway">${TMINI}</div>` : TMINI;   /* phone: she walks down the page with you */
-['#about .R','.work-intro','#gallery .R','#reels .L','#clients .L','#journey .R','#awards .R'].forEach(s => { const el=$(s); if(el) el.insertAdjacentHTML('afterbegin', WALK); });
+['#about .R','.work-intro','#gallery .R','#reels .L','#clients .L','#journey .R','#awards .R'].forEach(s => { const el=$(s); if(!el) return;
+  /* phone: split screen, the words on the left and her on the right */
+  const sp=document.createElement('div'); sp.className='split'; const st=document.createElement('div'); st.className='splitT';
+  const first=el.querySelector(':scope > .label')||el.firstElementChild; el.insertBefore(sp,first);
+  let n=first; while(n && (n.matches('.label,h2,p,.work-intro *'))){ const nx=n.nextElementSibling; st.appendChild(n); n=nx; if(n && !n.matches('p')) { if(st.querySelector('h2')) break; } }
+  sp.appendChild(st); sp.insertAdjacentHTML('beforeend', WALK); });
 $('#orbit').insertAdjacentHTML('beforebegin', `<img class="mini solo meorb" src="${IM('me-orbit')}" alt="${esc(DATA.fullName)} cartoon">`);   /* the skills orbit around her */
 $('#contact .bottom').insertAdjacentHTML('beforebegin', `<img class="mini solo mereal" src="${IM('me-contact')}" alt="${esc(DATA.fullName)}">`);   /* a real photo to say hi */
 
@@ -752,7 +765,7 @@ if(DATA.walk){ document.body.classList.add('walk');
   const big=$('#portrait .walkc'), bx=big.getContext('2d'), pt=$('#portrait');
   const draw=(cv,i)=>{ i=Math.max(0,Math.min(total-1,Math.round(i)));
     let j=-1; for(let d=0; d<total; d++){ if(i-d>=0&&ready(i-d)){j=i-d;break;} if(i+d<total&&ready(i+d)){j=i+d;break;} }   /* not loaded yet: show the nearest frame that is */
-    if(j<0 || cv._f===j) return; cv.getContext('2d').drawImage(fr[j],0,0,cv.width,cv.height); cv._f=j; };
+    if(j<0 || cv._f===j) return; const g=cv.getContext('2d'); g.clearRect(0,0,cv.width,cv.height); g.drawImage(fr[j],0,0,cv.width,cv.height); cv._f=j; };
   let cf=0, cx=74, cs=1;
   function goal(){ const y=scrollY; let i=0; while(i<secs.length-1 && secs[i+1].offsetTop<=y+1) i++;
     const s=secs[i], n=secs[i+1]; const t=n ? Math.max(0,Math.min(1,(y-(n.offsetTop-innerHeight))/innerHeight)) : 0;   /* she moves during the last screen before the next section */
@@ -766,7 +779,7 @@ if(DATA.walk){ document.body.classList.add('walk');
     else { let best=null, bv=0; document.querySelectorAll('.mini.solo').forEach(m=>{ const r=m.getBoundingClientRect(), v=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)); if(v>bv){bv=v;best=m;} });
       document.querySelectorAll('.mini.solo').forEach(m=>m.classList.toggle('away', m!==best)); }   /* phone: only one of her on screen at a time */
     if(innerWidth<=640) document.querySelectorAll('canvas.mini.tm').forEach((cv,k)=>{ const wk=cv.parentNode.classList.contains('walkway'), r=(wk?cv.parentNode:cv).getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
-      if(wk){ const top=Math.max(20,(innerHeight-cv.offsetHeight)/2+20), y=Math.max(0,Math.min(r.height-cv.offsetHeight,top-r.top)); cv.style.transform=`translateY(${y.toFixed(1)}px)`; }   /* she comes down the page with you */
+      if(wk){ const p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height-cv.offsetHeight))); cv.style.transform=`translateY(${((r.height-cv.offsetHeight)*p).toFixed(1)}px)`; }   /* she walks down the page with you, never parked */
       const t=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height*.8)));   /* phone: she walks with you down her stretch of the page, frames follow the scroll */
       const g=clipF(k,t); cv._c = cv._c==null ? g : cv._c+(g-cv._c)*.14; draw(cv,cv._c); });
     requestAnimationFrame(walkLoop); })();
