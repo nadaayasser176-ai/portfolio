@@ -73,6 +73,7 @@ body[data-sec="toolkit"] .portrait{--px:70vw}
 body[data-sec="awards"] .portrait{--px:22vw;--face:-1;--ps:.92}
 body[data-sec="contact"] .portrait{--px:77vw;--ps:.86}
 .mini{display:none}
+.stage{display:none}
 /* walking cartoon: scroll plays her, no scroll = she stays */
 body.walk .portrait{transition:width .9s,opacity .5s}
 body.walk.toon{--pw:min(60vh,40vw);--ar:.61}
@@ -120,8 +121,8 @@ h2.display{font-size:clamp(40px,6.4vw,108px);margin:12px 0 22px}
 .pink{color:var(--pink)}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-.glow-r{background:radial-gradient(40% 60% at 76% 70%,var(--soft) 0%,transparent 70%),#fff}
-.glow-l{background:radial-gradient(40% 60% at 24% 70%,var(--soft) 0%,transparent 70%),#fff}
+.glow-r{background:#fff}
+.glow-l{background:#fff}
 
 /* hero */
 #hero .giant{position:absolute;right:-1vw;top:12vh;font-family:var(--display);font-size:22vw;line-height:.85;color:var(--pink);z-index:1;white-space:nowrap}
@@ -153,6 +154,18 @@ h2.display{font-size:clamp(40px,6.4vw,108px);margin:12px 0 22px}
 .p-text p{color:#5e4a62;line-height:1.6;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .chips span{font-size:12px;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.chips b{width:100%;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--pink2)}
+.p-text .concept{margin-top:10px;padding:10px 14px;border-left:3px solid var(--pink);background:#fff6fb;border-radius:0 12px 12px 0;font-size:14px}
+@media (min-width:1101px){ .project{flex-wrap:wrap} }
+.pgroups{flex:0 0 100%;display:flex;flex-direction:column;gap:18px;margin-top:10px}
+.pg h5{margin:0 0 8px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--pink2)}
+.pgrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none}
+.pgrow::-webkit-scrollbar{display:none}
+.pgrow img{flex:0 0 auto;height:190px;width:auto;border-radius:14px;background:#fff;box-shadow:0 12px 24px -14px rgba(58,29,63,.45);scroll-snap-align:start;cursor:zoom-in;object-fit:contain}
+.svc{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 4px}
+.svc b{width:100%;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--pink2)}
+.svc span{font-size:12.5px;padding:7px 13px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+@media (max-width:640px){ .pgrow img{height:150px} .pgroups{margin:4px 0 0} }
 .p-actions{display:flex;gap:16px;align-items:center;margin-top:18px;flex-wrap:wrap}
 .p-actions button{padding:12px 20px;border-radius:99px;background:var(--pink);color:#fff;font-size:14px;font-weight:500;box-shadow:0 12px 26px rgba(200,85,168,.35)}
 .p-actions a{color:var(--pink);font-weight:500;font-size:14px}
@@ -185,21 +198,35 @@ a.acct:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
 .acct>div{flex:1}
 .acct small{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
 .acct.wide{grid-column:1/-1}
+.acct .av.lg{background:#fff;border:1px solid var(--line);overflow:hidden;padding:0}
+.acct .av.lg img{width:100%;height:100%;object-fit:cover}
+.aposts{margin-top:14px;min-width:0}
+.aposts h5{margin:10px 0 8px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--pink2)}
+.aposts .pgrow img{height:150px}
+.aposts .pgrow.car{gap:2px}
+.aposts .pgrow.car img{border-radius:6px;height:170px}
+.mcov{margin:6px 0 16px;color:#5e4a62;font-size:14px;max-width:520px}
+.mcov span{color:#e0245e;font-size:11px;margin-right:6px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.acct.wide{align-items:flex-start}
 .acct .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .acct .lk a{font-size:12px;padding:5px 11px;border-radius:99px;background:var(--soft);color:var(--pink2);transition:background .3s,color .3s}
 .acct .lk a:hover{background:var(--pink);color:#fff}
 .acct .go{margin-left:auto;color:var(--pink);font-weight:500}
 
 /* journey */
+@font-face{font-family:'YearFace';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAAAW4AA8AAAAACjQAAAVjAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgVIcIAZgADwRCAqIfIcYATYCJAMwCxoABCAFhBoHIAwHGy4ICB4H5ZYzQ5Ekl28XD8Xa69u9+wFkSSoOVDSgjCXwkTg+NsJjQVV1qqtI6f8DbuvfxgidPdDGiReIFUXYiFE57nq7jlj8iqid7qtLOaXhfzLeSQIY0IiUun95CpXeKJQJ4M9TiHoF6R6yRCRAFoxKeQcO6pSJr5YKNKkcmEJoFAINpoRAxypbwObYNNAFNkrgjZajxr4ukNG5QClRaLJjyGN9sFvWmhMgSpQqCdKgUqkODRpVhLrqR4DK6m8dOin5BhClLmfcsTR5AVgHpL5OoVK9BFIccOpEdWHYAGU64T7e5F4Gr2qIkuksZDxCVoCY/I7SAJ7ou+M/hPgLIFUKIBW3AKEyd2uLJCFJ0BiBqf57FyBzI96AtsY/9AqAMWsgVNZFJDDMHKNmeEjLY8T//wOYp9H/X77/x372EIDXlj/7bB/QDuIEIP4AgPI33SHrROFfr06OzwojREFuhKNCZqNUYBw/V1jKzWErgOK4i8z+w5u3b/fcjSBmnmaNWlcDjuHQFPj7AsMBteXGlagnrDwPZ15742VWiEEQ8D5XKAW+kXpC30IcH2f8rBa4SYtZS5rnzbeZq5Sz5RqgcMb0ijmT5joX8FrcCmnG0ZZbQENYQqPDRtHnPK2dJXK6yzGH3RSseg2do9cKDOfzcn1PzqVb1kddZS6PTWyvNAv4SYe9oK+Z3fD1iJlm52lDnyWf32CprTs3KjZO0JibmLft2uS4iXtlFgwGK/qK1tJgDVu/WcpfvseykucRs7CUuwgBSxyImA0cT7MUxwjvsdTWrYqDOOO7OUH9txQh5tcC6qrV0Fci4Es/uS3sp8lCfge0G04xrxKxhleLdbdrdx5x2XF4hPymb5aWm9BCe91IxN6UVwuLwXO17I573yKPQZh66bQmPlQWnykgxohWUJ33676Y0Ondt5Diqetza/Y//iF983V7Czk/0FDVVK1bdXJmUkW8xqgciHUtuaMGn7Nh/dAn25PbtPV26Lhs0FRQu6mbjqhyysqo+7TkLwOeRvtMbaym/JA6rz9yxkyDLCL5IJlVYKMxeiz1h54janbYEi6/Hv2x3kBcJHLqd6QTXz/6fi+ErpO5A2kaaeLfD353no3qP7TZMPFM/cObUdjNrFlbmlXXcrTtG8YWZD2FZaWfln6RvMDL6OuYIvcorAavpZtHXq5v7ixJnSUp+ssgaZQnLkteBadDi+71tvFr5095SPZ+ZJfWbZmzadmfGZrpa0usQxa334YzFm8ZYlrq+vZcg8wfVsl2lv/e6Oi6mT1H3dP0Vvs5FfzRXYu169O1803o3MrNjWVGiUiw31u7wLjc7frB921WlnsXNnsXXVTlt3kVzDE4Z4w6t49JZ6mkt5CccecMyLy7deDFutahwiS1ZfFXsYPKrsA9mtS4lXAmtKitor+/cWTb4ITjEcfGbJr6Uu1faoVmyHTxSUSr2xM3AAiEtbfmaZHRNu5XGS76AoBfk4su0Jn/5/4Xa8dUAOq4isQclhuI//8JCkBULtfkJ0A+gzIOgm2qwTvjQZmVIE53sMsWUMV/4JP14NKVdopfQM7q6V1S27xsyMgVftAp4oCHxKUFCFKXIgwEpkgtoVQUNsKvs0ShIjlT350ac7EBUnXrMapPq2YtBpDU6vkghQgSLJgfEse0RiWNtLoZjdCSo75ZaLjmDjCAUvkb8M0B6nXr5LOmc1grYCeVaNTvYIg0NyBl6NZ1mmQBk06smKSSrO6s0NEFJEDVpcHp1gCTgyZHv14jotvf3mwQoGfSd0e6Mci1upG+M+blkH4dZ7/WW8VJwQIAnTev284p87eJVNRVz0KIwk/k//knsKUA) format('woff2')}
 .jwrap{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 4vw 50px}
 #journey{display:block;padding:0;overflow:visible;min-height:0}
 #journey h2.display{font-size:clamp(34px,4.2vw,70px);margin:10px 0 6px}
 .yr{display:flex;align-items:baseline;gap:16px;margin:0 0 18px;overflow:hidden}
-.yr b{font-family:var(--display);font-size:clamp(80px,11vw,170px);line-height:.95;color:var(--pink);display:inline-block;font-variant-numeric:tabular-nums}
+.yr b{font-family:'YearFace',var(--display);font-style:normal;font-weight:400;font-size:clamp(80px,11vw,170px);line-height:.95;color:var(--pink);display:inline-block;font-variant-numeric:tabular-nums}
 .yr b.tick{animation:tick .22s ease-out}
 @keyframes tick{from{transform:translateY(35%);opacity:.25}to{transform:none;opacity:1}}
+@keyframes tickv{from{transform:rotate(180deg) translateX(30%);opacity:.25}to{transform:rotate(180deg);opacity:1}}
 .yr span{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted)}
-.tl{position:relative;padding-left:30px}
+.tl{position:relative;padding-left:30px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tlwin{height:46vh;overflow:hidden;padding-left:8px;margin-left:-8px;-webkit-mask:linear-gradient(transparent,#000 6%,#000 80%,transparent);mask:linear-gradient(transparent,#000 6%,#000 80%,transparent)}
 .tl::before,.tl::after{content:"";position:absolute;left:0;top:0;width:2px;bottom:0;background:rgba(200,85,168,.2)}
 .tl::after{background:var(--pink);bottom:auto;height:var(--fill,0%);transition:height .3s}
 .tl .item{position:relative;margin-bottom:16px;opacity:.3;transform:translateX(10px);transition:opacity .4s,transform .4s}
@@ -267,7 +294,19 @@ a.acct:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
 .stat .n{font-family:var(--display);font-size:clamp(34px,3.6vw,54px);line-height:1}
 .stat .n sup{font-size:.45em}
 .stat small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;opacity:.85}
-.certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;perspective:900px}
+.certi{position:relative;grid-column:1/-1;margin:0;padding:8px 8px 12px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 26px 34px -18px rgba(58,29,63,.5);transform:rotateX(6deg) rotate(var(--r));cursor:zoom-in}
+.certi img{display:block;width:100%;height:auto;border-radius:3px}
+.certi figcaption{padding:10px 4px 0}
+.certi b{display:block;font-family:var(--display);font-weight:400;font-size:17px;line-height:1.2}
+.certi small{font-size:11px;color:var(--muted)}
+.certi .seal{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:13px;box-shadow:0 4px 8px -2px rgba(58,29,63,.4)}
+.certp{grid-column:1/-1}
+.certp{position:relative;padding:16px 10px 12px;text-align:center;background:linear-gradient(#fff,#fff8fc);border:1px solid var(--line);border-radius:6px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px rgba(200,85,168,.35),0 20px 26px -16px rgba(58,29,63,.45);transform:rotateX(8deg) rotate(var(--r))}
+.certp .seal{position:absolute;right:-8px;bottom:-8px;width:26px;height:26px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:12px;box-shadow:0 4px 8px -2px rgba(58,29,63,.4)}
+.certp .ct{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--pink2);text-transform:uppercase}
+.certp b{display:block;font-family:var(--display);font-weight:400;font-size:15px;line-height:1.15;margin:6px 0 4px}
+.certp small{font-size:10px;color:var(--muted)}
 .cert{display:flex;gap:10px;align-items:center;padding:8px 14px 8px 8px;border-radius:40px;border:1px solid var(--line);background:#fff;transition:transform .3s,border-color .3s}
 .cert:hover{transform:translateX(6px);border-color:var(--pink)}
 .cert .ck{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--pink2);display:grid;place-items:center;font-size:13px}
@@ -278,7 +317,7 @@ a.acct:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
 #contact{justify-content:flex-end}
 #contact .talk{position:absolute;left:4vw;top:13vh;font-family:var(--display);font-size:min(16vw,30vh);line-height:.82;text-align:left;color:var(--pink);z-index:1}
 #contact .bottom{position:relative;z-index:10;display:flex;justify-content:flex-start;align-items:flex-end;gap:3vw;max-width:56vw}
-#contact .mail{font-family:var(--display);font-size:clamp(22px,3.4vw,58px);line-height:1;border-bottom:4px solid var(--pink);padding-bottom:10px;word-break:break-all;display:inline-block;max-width:27vw}
+#contact .mail{font-family:var(--display);font-size:clamp(22px,3.4vw,58px);line-height:1;border-bottom:4px solid var(--pink);padding-bottom:10px;white-space:nowrap;display:inline-block;max-width:none}
 #contact .mail span{color:var(--pink)}
 .socials{width:min(240px,22vw)}
 .socials a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(200,85,168,.3);font-weight:500;font-size:14px;transition:padding .3s}
@@ -297,6 +336,145 @@ a.acct:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
 .reel-intro{color:#5e4a62;font-size:15px;margin-top:8px;max-width:520px}
 .phone .ext{position:absolute;top:22px;right:20px;z-index:3;background:#fff;color:var(--pink2);font-family:var(--mono);font-size:10px;padding:5px 9px;border-radius:20px}
 .reel-nav{display:flex;align-items:center;gap:12px;margin-top:10px}
+.phone.wide video,.phone.wide img{object-fit:contain;background:#111}
+/* videos: a moving wall, three rows that never end */
+.vwall{position:relative;margin:20px -6vw 0;display:flex;flex-direction:column;gap:10px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.vrow{display:flex;gap:10px;width:max-content;animation:vroll var(--d,50s) linear infinite}
+.vrow.rev{animation-direction:reverse}
+.vwall:hover .vrow,.vwall.hold .vrow{animation-play-state:paused}
+.vrow>*{margin-right:0}
+@keyframes vroll{to{transform:translateX(calc(-50% - 5px))}}
+.vc{position:relative;flex:0 0 auto;height:var(--h,168px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#2a1b2e;cursor:pointer;box-shadow:0 14px 26px -16px rgba(58,29,63,.55);padding:0;border:0}
+.vc.wide{aspect-ratio:16/9}
+.vc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.vc:hover img{transform:scale(1.06)}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(29,18,32,.75))}
+.vc span{position:absolute;left:8px;right:8px;bottom:7px;color:#fff;font-size:11px;line-height:1.25;text-align:left;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc i{position:absolute;top:7px;right:7px;z-index:1;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--pink2);font-style:normal;font-size:9px;display:grid;place-items:center}
+.vc.more{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--pink),var(--pink2));color:#fff;font-family:var(--display);font-style:italic;font-size:17px;text-align:center;line-height:1.15}
+.vc.more::after{display:none}
+.vcount{display:flex;align-items:baseline;gap:12px;margin-top:16px}
+.vcount b{font-family:var(--display);font-weight:400;font-size:46px;line-height:1;color:var(--pink2)}
+.vcount span{font-size:13px;color:#5e4a62;line-height:1.35}
+.vmore{margin-top:12px;font-size:13px;color:#5e4a62}
+.vmore b{color:var(--pink2);font-weight:500}
+@media (max-width:820px){ .vwall{margin:18px -5vw 0} .vc{--h:150px} .vcount b{font-size:40px} }
+/* print showroom */
+.print{margin-top:18px;display:block;max-width:none}
+.pkinds{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-top:14px}
+.pkinds b{font-family:'YearFace',var(--display);font-weight:400;font-size:44px;line-height:1;color:var(--pink2)}
+.pkinds span{font-size:13px;color:#5e4a62;margin-right:6px}
+.pkinds i{font-style:normal;font-size:12px;padding:5px 11px;border-radius:99px;background:var(--soft);color:var(--pink2)}
+.ring3{position:relative;height:min(62vh,440px);perspective:1100px;overflow:hidden;margin:10px -6vw 0;touch-action:pan-y;cursor:grab}
+.ring{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d}
+.rp{position:absolute;left:0;top:0;width:min(170px,34vw);margin:0;transform:translate(-50%,-50%) rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--R));transform-style:preserve-3d;cursor:zoom-in}
+.rp img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:4px;background:#fff;box-shadow:1px 1px 0 #e6dde8,2px 2px 0 #ddd2df,3px 3px 0 #d3c6d6,0 30px 36px -16px rgba(58,29,63,.6);-webkit-box-reflect:below 6px linear-gradient(transparent 70%,rgba(255,255,255,.22))}
+.rp figcaption{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 10px);white-space:normal;width:max-content;max-width:200px;text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--pink2);background:#fff;padding:3px 8px;border-radius:12px;opacity:.9}
+.print figure.rp{position:absolute;background:none;overflow:visible;box-shadow:none;border-radius:0}
+.print .rp figcaption{position:absolute;bottom:auto;opacity:0;transition:opacity .3s}
+.print .rp.front figcaption{opacity:1}
+.print .rp img{width:100%;height:auto}
+.rp .flip{position:relative;transform-style:preserve-3d;animation:flipit 5s ease-in-out infinite}
+.rp .flip img{display:block;width:100%;height:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rp .flip .fb{position:absolute;inset:0;height:100%;object-fit:contain;transform:rotateY(180deg)}
+@keyframes flipit{0%,38%{transform:rotateY(0)}50%,88%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.rp .fbadge{position:absolute;top:-10px;right:-8px;z-index:2;background:var(--pink);color:#fff;font-size:9px;font-family:var(--mono);padding:3px 7px;border-radius:10px;opacity:0;transition:opacity .3s}
+.rp.front .fbadge{opacity:1}
+.lany{position:relative;display:flex;align-items:flex-start;gap:18px;margin:26px 0 6px;padding-left:12px}
+.lstrap{position:absolute;left:calc(12px + 58px);top:-26px;width:14px;height:44px;margin-left:-7px;background:linear-gradient(90deg,#c8102e,#e8344f,#c8102e);border-radius:3px}
+.lclip{position:absolute;left:calc(12px + 58px);top:14px;width:22px;height:14px;margin-left:-11px;border-radius:4px;background:linear-gradient(#e9e9ee,#a7a7b0);z-index:2}
+.lcard{flex:none;width:116px;margin-top:24px;perspective:700px;transform-origin:50% -30px;animation:swing 4.5s ease-in-out infinite;cursor:pointer}
+@keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.lin{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1);animation:autoflip 7s ease-in-out infinite}
+.lcard.back .lin{animation:none;transform:rotateY(180deg)}
+@keyframes autoflip{0%,40%{transform:rotateY(0)}50%,90%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.lin img{display:block;width:100%;height:auto;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 22px 30px -16px rgba(58,29,63,.55)}
+.lin .fb{position:absolute;inset:0;height:100%;object-fit:cover;transform:rotateY(180deg)}
+.ltext{padding-top:40px}
+.ltext b{display:block;font-size:16px;font-weight:500}
+.ltext span{font-size:13px;color:#5e4a62}
+.rfloor{position:absolute;left:4%;right:4%;bottom:4%;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,85,168,.28),rgba(200,85,168,.08) 60%,transparent);transform:perspective(500px) rotateX(55deg)}
+.rhint{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
+.pwall{position:relative;height:min(70vh,560px);perspective:1000px;overflow:hidden;margin:14px -6vw 0;-webkit-mask:linear-gradient(transparent,#000 12%,#000 85%,transparent);mask:linear-gradient(transparent,#000 12%,#000 85%,transparent)}
+.pplane{position:absolute;inset:-30% 4%;display:flex;gap:12px;transform:rotateX(14deg) rotateZ(-5deg);transform-style:preserve-3d}
+.pcol{flex:1;display:flex;flex-direction:column;gap:12px;animation:pup var(--d) linear infinite}
+.pcol.dn{animation-direction:reverse}
+.pwall:hover .pcol,.pwall.hold .pcol{animation-play-state:paused}
+@keyframes pup{to{transform:translateY(calc(-50% - 6px))}}
+.pcol figure{flex:none;margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 18px 30px -16px rgba(58,29,63,.5);cursor:zoom-in}
+.pcol img{display:block;width:100%;height:auto}
+.cars{margin-top:22px}
+.car h5{margin:0 0 8px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--pink2)}
+.pano{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);border-radius:10px;overflow:hidden;box-shadow:0 18px 30px -18px rgba(58,29,63,.5)}
+.pano img{display:block;width:100%;height:auto;cursor:zoom-in}
+.pframe{position:absolute;left:0;top:0;bottom:0;width:calc(100% / var(--n));border:3px solid var(--pink);border-radius:6px;box-shadow:0 0 0 999px rgba(255,255,255,.28);transition:transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.pnums{display:grid;grid-template-columns:repeat(6,1fr);margin-top:6px}
+.pnums i{font-style:normal;text-align:center;font-family:var(--mono);font-size:10px;color:var(--muted);transition:color .3s}
+.pnums i.on{color:var(--pink2);font-weight:600}
+.pphone{width:min(200px,52vw);margin:18px auto 0;text-align:center}
+.pscreen{border-radius:22px;padding:7px;background:var(--ink);box-shadow:0 24px 40px -20px rgba(58,29,63,.6);overflow:hidden}
+.pslide{display:flex;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pslide img{flex:0 0 100%;width:100%;display:block;border-radius:15px}
+.pscreen{position:relative}
+.pdots{display:flex;justify-content:center;gap:5px;margin-top:8px}
+.pdots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s}
+.pdots i.on{background:var(--pink)}
+.pphone small{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.carrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;box-shadow:0 18px 30px -18px rgba(58,29,63,.5)}
+.carrow::-webkit-scrollbar{display:none}
+.carrow img{flex:0 0 auto;height:min(52vh,340px);width:auto;scroll-snap-align:start;cursor:zoom-in}
+.show{--tx:0deg;--ty:0deg;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 6px 10px;scrollbar-width:none;perspective:1400px}
+.show::-webkit-scrollbar{display:none}
+.pm{flex:0 0 auto;margin:0;scroll-snap-align:center;cursor:zoom-in;display:flex;flex-direction:column;align-items:center}
+.pm .obj{height:var(--ph,380px);display:flex;align-items:flex-end;justify-content:center;padding:0 18px;position:relative;transform:rotateX(var(--tx)) rotateY(var(--ty));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pm .obj::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(58,29,63,.32),transparent);z-index:-1}
+.pm figcaption{margin-top:26px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--pink2);background:var(--soft);padding:5px 11px;border-radius:20px}
+.pm:hover .obj{transform:rotateX(var(--tx)) rotateY(var(--ty)) translateY(-6px)}
+.tri{display:flex;height:82%;perspective:900px;filter:drop-shadow(0 26px 24px rgba(58,29,63,.28))}
+.tri i{display:block;height:100%;aspect-ratio:266/618;background-image:var(--img);background-size:300% 100%;position:relative}
+.tri i:nth-child(1){background-position:0 0;transform:rotateY(32deg);transform-origin:right center}
+.tri i:nth-child(2){background-position:50% 0}
+.tri i:nth-child(3){background-position:100% 0;transform:rotateY(-32deg);transform-origin:left center}
+.tri i:nth-child(1)::after,.tri i:nth-child(3)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(255,255,255,.08))}
+.tri i:nth-child(3)::after{background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(255,255,255,.06))}
+.roll{position:relative;height:100%;aspect-ratio:var(--ar);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 24px 20px rgba(58,29,63,.3))}
+.roll img{height:calc(100% - 22px);width:100%;object-fit:cover;border-top:5px solid #c9c9cf}
+.roll .base{position:absolute;bottom:0;left:-8%;right:-8%;height:20px;border-radius:6px 6px 10px 10px;background:linear-gradient(#e6e6ea,#a9a9b2)}
+.roll .pole{display:none}
+.card{height:86%;aspect-ratio:var(--ar);transform:rotateY(-16deg) rotateZ(-3deg);box-shadow:-18px 28px 34px -14px rgba(58,29,63,.38);border-radius:4px;overflow:hidden;background:#fff}
+.card img{width:100%;height:100%;object-fit:cover}
+.pair{position:relative;height:86%;aspect-ratio:1.15}
+.pair img{position:absolute;bottom:0;height:100%;aspect-ratio:706/1000;object-fit:cover;border-radius:4px;background:#fff;box-shadow:-14px 24px 30px -14px rgba(58,29,63,.36)}
+.pair .bk{left:0;transform:rotateY(18deg) rotateZ(-6deg)}
+.pair .fr{right:0;transform:rotateY(-14deg) rotateZ(4deg)}
+.show-nav{display:flex;align-items:center;gap:12px;margin-top:8px}
+.show-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:18px}
+.show-nav button:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+.show-nav span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){ .pm .obj{animation:floaty 6s ease-in-out infinite} .pm:nth-child(2n) .obj{animation-delay:-3s} }
+@keyframes floaty{50%{translate:0 -5px}}
+.print figure.pm{background:none;box-shadow:none;overflow:visible;border-radius:0;height:auto}   /* the pieces stand on their own, no white card behind them */
+.print .pm img{height:auto}
+.print .pm figcaption{position:static;margin-top:24px}
+.print .pm .roll img{height:calc(100% - 22px);width:100%}
+.print .pm .card img{width:100%;height:100%}
+.print .pm .pair img{height:100%;width:auto}
+.tri{height:74%}
+.tri i:nth-child(1){transform:rotateY(38deg)} .tri i:nth-child(3){transform:rotateY(-38deg)}   /* landscape films sit whole inside the phone */
+.phone.more{display:none;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--pink),var(--pink2));color:#fff;text-align:center;font-size:13px;line-height:1.5;cursor:default}
+.phone.more div{padding:22px}
+.reel-more{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--pink2)}
+.phone.more b{display:block;font-family:var(--display);font-weight:400;font-style:italic;font-size:30px;margin-bottom:8px}
+/* print: brochures across, flyer and roll-up side by side */
+.print-intro{color:#5e4a62;font-size:15px;margin-top:8px;max-width:520px}
+.print{margin-top:22px;display:flex;flex-direction:column;gap:16px;max-width:900px}
+.print .pwide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.print .ppair{display:flex;gap:16px;height:min(56vh,460px)}
+.print figure{margin:0;position:relative;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 24px 44px -22px rgba(58,29,63,.4);cursor:zoom-in}
+.print .ppair figure{height:100%}
+.print img{display:block;width:100%;height:auto}
+.print .ppair img{height:100%;width:auto}
+.print figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:var(--pink2);font-family:var(--mono);font-size:10px;padding:4px 9px;border-radius:20px}
 .reel-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:18px}
 .reel-nav button:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
 .reel-nav span{font-family:var(--mono);font-size:12px;color:var(--muted)}
@@ -344,17 +522,19 @@ video.mini{mix-blend-mode:multiply}
   .swap{display:none}
   .mini{display:block;height:46vh;width:auto;margin:6px auto 18px;filter:drop-shadow(0 20px 30px rgba(58,29,63,.2));animation:breathe 5.5s ease-in-out infinite}
   .L,.R,#hero .L,#toolkit .L,.project{max-width:100%;margin-left:0}
-  section{padding:64px 5vw 36px;min-height:auto}
+  section{padding:28px 5vw 8px;min-height:auto}
+  .work-intro{padding-top:20px!important;min-height:0!important;justify-content:flex-start!important}
+  #about{height:auto!important;min-height:0!important}
   #hero .giant{position:relative;right:auto;top:auto;font-size:27vw;align-self:center;margin-top:18px}
-  .project{min-height:auto;padding:50px 0}
+  .project{min-height:auto;padding:28px 0}
   .fan{height:min(52vh,88vw);margin:0 4vw}   /* the three phones fit inside the screen, nothing cropped */
   .fan img:nth-child(1){transform:translateX(-50%) translateX(-40%) rotate(-9deg) scale(.84)}
   .fan img:nth-child(3){transform:translateX(-50%) translateX(40%) rotate(9deg) scale(.84)}
-  .cf{height:min(70vh,120vw)} .cf figure{width:62vw}
+  .cf{height:84vw;margin-top:0} .cf figure{width:62vw}   /* tall enough for the card, no empty band above and below it */
   .orbit span{font-size:11px;padding:6px 11px}
   #toolkit img.meorb{position:relative;left:auto;top:auto;transform:none;height:auto;width:min(78vw,340px);margin:10px auto 0;z-index:5}
   #contact img.mereal{position:relative;right:auto;top:auto;transform:rotate(2deg);width:min(70vw,300px);margin:20px auto 0}
-  .split{display:flex;gap:1vw;align-items:stretch;margin-bottom:10px}
+  .split{display:flex;gap:1vw;align-items:stretch;margin-bottom:0}
   .splitT{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0;padding:6px 0}
   .split.flip{flex-direction:row-reverse}
   .split.flip .splitT{text-align:right}
@@ -363,17 +543,54 @@ video.mini{mix-blend-mode:multiply}
   .walkway{display:block;position:relative;flex:0 0 44vw;min-height:calc(44vw*1.64 + 30vh)}
   .split .walkway canvas.mini.tm{width:100%;margin:0}
   .walkway canvas.mini.tm{margin:0 auto;will-change:transform}
+  /* phone: no side lane any more. After each section's title she has her own stage: she walks in from the right,
+     does the section's action in the middle, then walks out to the left */
+  .split,.splitT{display:block}
+  .split.flip .splitT{text-align:left}
+  .walkway{display:none}
+  .stage{display:block;position:relative;height:min(31vh,262px);margin:-6px -5vw 2px;overflow:hidden}
+  .stage canvas{position:absolute;bottom:14px;left:0;height:calc(100% - 14px);width:auto;aspect-ratio:432/708;will-change:transform;opacity:0}
+  .stage.clip{height:auto}
+  .stage.clip canvas{position:relative;display:block;bottom:auto;height:auto;width:100%;aspect-ratio:auto}
+  .stage.clip::after{bottom:4px}
+  .stage.cut::after{display:none}   /* she comes close to the camera here: her hem melts softly into the page instead of standing on a line */
+  .stage.cut canvas{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+  .stage::after{content:"";position:absolute;left:4vw;right:4vw;bottom:12px;border-bottom:3.2px dotted rgba(211,107,192,.55)}   /* the dotted road she walks on */
   .pol{width:calc((100% - 22px)/2)}
+  .show{--ph:300px;gap:14px;margin:0 -5vw;padding:24px 8vw 8px}
+  .vplay{aspect-ratio:4/5;max-height:none;margin-left:-2vw;margin-right:-2vw}
+  .vplay.wide{aspect-ratio:16/10}
+  .vruler i{flex-basis:70px}
+  .vt{flex-basis:70px;height:58px}
+  .vt.wide{flex-basis:96px}
+  .print .ppair{height:auto;align-items:flex-start}
+  .print .ppair figure{flex:var(--ar,1) 1 0;height:auto}   /* widths follow each piece's shape, so both stand the same height */
+  .print .ppair img{width:100%;height:auto}
+  .reel-more{display:none}
+  .phone.more{display:flex;flex:0 0 62vw;aspect-ratio:9/19}
   .pol.wide{width:100%;max-width:none}
-  #toolkit{padding-bottom:140px}
+  #toolkit{padding-bottom:70px}
   #journey{height:auto!important}
-  .jwrap{position:static;height:auto;padding:90px 6vw 60px}
-  #contact{padding-top:90px}
+  .jwrap{position:static;height:auto;padding:40px 6vw 24px}
+  .tlwin{height:auto;overflow:visible;-webkit-mask:none;mask:none}
+  /* phone: the year stays beside the list while you scroll and changes with it */
+  #journey .R{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
+  #journey .R>*{grid-column:1/-1}
+  #journey .R>.yr{grid-column:1;grid-row:span 1}
+  #journey .R>.tlwin{grid-column:2}
+  #journey .yr{position:sticky;top:96px;margin:6px 0 0;display:block;overflow:visible}
+  #journey .yr b{font-size:30px;line-height:1;letter-spacing:-.01em}
+  #journey .yr span{display:none}
+  #journey .tl{padding-left:22px}
+  #journey .tl .item::before{left:-28px}
+  #contact{padding-top:40px}
+  #contact > .label{position:static!important;order:-1}
+  .foot{padding-bottom:40px}
   .foot{max-width:100%}
-  #contact .talk{position:relative;font-size:30vw;top:auto;left:auto;transform:none;text-align:center;margin:56px 0 6px}
+  #contact .talk{position:relative;font-size:30vw;top:auto;left:auto;transform:none;text-align:center;margin:28px 0 6px}
   #contact .bottom{max-width:100%}
   #contact .bottom{flex-direction:column;align-items:stretch}
-  #contact .mail{max-width:100%;font-size:9vw}
+  #contact .mail{max-width:100%;font-size:6.2vw;white-space:nowrap}
   .socials{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -394,6 +611,7 @@ video.mini{mix-blend-mode:multiply}
     <a href="#about" data-s="about">About</a>
     <a href="#work" data-s="work">Work</a>
     <a href="#gallery" data-s="gallery">Designs</a>
+    <a href="#print" data-s="print">Print</a>
     <a href="#reels" data-s="reels">Reels</a>
     <a href="#clients" data-s="clients">Accounts</a>
     <a href="#journey" data-s="journey">Journey</a>
@@ -414,7 +632,7 @@ video.mini{mix-blend-mode:multiply}
       <p class="reveal" id="intro"></p>
       <div class="btns reveal">
         <a href="#work" class="btn primary">See my work ↘</a>
-        <a href="#" class="btn" id="resumeBtn" target="_blank">Download résumé</a>
+        <a href="#" class="btn" id="resumeBtn" target="_blank">Download my CV</a>
       </div>
       <button class="swap reveal" id="swap">✨ <span>See the real me</span></button>
     </div>
@@ -441,8 +659,19 @@ video.mini{mix-blend-mode:multiply}
     <div class="R">
       <div class="label reveal"><b>(03)</b> — Social media & print</div>
       <h2 class="display reveal">Designs <span class="pink">that post.</span></h2>
-      <div class="cf" id="cf"></div>
-      <div class="cf-nav"><button id="cfPrev" aria-label="Previous">←</button><button id="cfNext" aria-label="Next">→</button><span id="cfCount"></span></div>
+      <div class="vcount reveal"><b id="pN"></b><span>social posts here, for 60 Arabia, ANF,<br>Wanas, Al Asema and more</span></div>
+      <div class="pwall" id="pwall"></div>
+      <div class="cars" id="cars"></div>
+    </div>
+  </section>
+
+  <section id="print" class="glow-r">
+    <div class="L">
+      <div class="label reveal"><b>(00)</b> — Print</div>
+      <h2 class="display reveal">Made for <span class="pink">print.</span></h2>
+      <p class="reveal print-intro">Brochures, roll-ups and flyers: designed to be printed and held, not scrolled.</p>
+      <div class="pkinds reveal" id="pkinds"></div>
+      <div class="print" id="print-grid"></div>
     </div>
   </section>
 
@@ -451,9 +680,10 @@ video.mini{mix-blend-mode:multiply}
       <div class="label reveal"><b>(00)</b> — Reels & video</div>
       <h2 class="display reveal">Content that <span class="pink">moves.</span></h2>
       <p class="reveal reel-intro">These videos are my own work. I made each one myself: the idea, the script, the AI visuals, the voice and the edit.</p>
-      <p class="reveal mine-note"><span>✦</span> Part of my work for 60 Arabia</p>
-      <div class="reels" id="reels-stage"></div>
-      <div class="reel-nav"><button id="rPrev" aria-label="Previous">←</button><button id="rNext" aria-label="Next">→</button><span id="rCount"></span></div>
+      <p class="reveal mine-note"><span>✦</span> My work for 60 Arabia, ANF and more</p>
+      <div class="vcount reveal"><b id="vN"></b><span>videos here, and many more,<br>all made by me from idea to edit</span></div>
+      <div class="vwall" id="vWall"></div>
+      <p class="vmore"><b>And many more.</b> This wall is only part of my videos. Tap any one to watch it.</p>
     </div>
   </section>
 
@@ -461,6 +691,7 @@ video.mini{mix-blend-mode:multiply}
     <div class="L">
       <div class="label reveal"><b>(04)</b> — Social media</div>
       <h2 class="display reveal">Accounts <span class="pink">I manage.</span></h2>
+      <p class="reveal mcov"><span>●</span> I also cover events live: I shoot the photos and reels on site and post them as it happens.</p>
       <div class="accts" id="accts"></div>
     </div>
   </section>
@@ -471,7 +702,7 @@ video.mini{mix-blend-mode:multiply}
       <div class="label"><b>(05)</b> — The journey so far</div>
       <h2 class="display">Growing <span class="pink">out loud.</span></h2>
       <div class="yr"><b id="year"></b><span id="yearCap"></span></div>
-      <div class="tl" id="timeline"></div>
+      <div class="tlwin"><div class="tl" id="timeline"></div></div>
     </div>
    </div>
   </section>
@@ -489,7 +720,7 @@ video.mini{mix-blend-mode:multiply}
   <section id="awards" class="glow-l">
     <div class="R">
       <div class="label reveal"><b>(07)</b> — Proof of work</div>
-      <h2 class="display reveal">Wins & <span class="pink">training.</span></h2>
+      <h2 class="display reveal">Proud moments, <span class="pink">real proof.</span></h2>
       <div class="wall" id="wall"></div>
       <div class="certs" id="certs"></div>
     </div>
@@ -520,7 +751,15 @@ const DATA = {
   /* cartoon of you: frames from far-left to far-right (face-00 … face-24) — her face follows the mouse */
   toon: { prefix:"face-", count:25 },
   /* one continuous shot of the cartoon, played by scroll: clip k = from section k to section k+1 (frames in walk/) */
-  walk: { prefix:"walk/f-", clips:[95,95,95,95,95,95,1,95] },   /* one clip per section: walk in, laptop, phone app, tablet, ring light, likes, journey, (toolkit), trophy */
+  stageClips: { about:{ prefix:"walk/about-", n:151, per:10, w:528, h:480, cy:14, ch:444, fps:20 },
+                work:{ prefix:"walk/work-", n:158, per:10, w:516, h:510, cy:32, ch:478, fps:20, cut:true },
+                gallery:{ prefix:"walk/des-", n:152, per:10, w:527, h:397, cy:6, ch:391, fps:20, cut:true },
+                reels:{ prefix:"walk/reel-", n:158, per:10, w:533, h:403, cy:8, ch:395, fps:20, cut:true },
+                print:{ prefix:"walk/print-", n:109, per:10, w:540, h:523, fps:20 },
+                clients:{ prefix:"walk/acct-", n:91, per:10, w:540, h:563, fps:20 },
+                journey:{ prefix:"walk/grad-", n:117, per:10, w:540, h:610, fps:20 },
+                awards:{ prefix:"walk/award-", n:116, per:10, w:540, h:520, fps:20 } },   /* phone: one continuous Flow clip per section stage (walks in, action, walks out) */
+  walk: { prefix:"walk/s-", per:10, clips:[95,95,95,95,95,95,1,95] },   /* frames packed 10 to an image (432px each, side by side) */   /* one clip per section: walk in, laptop, phone app, tablet, ring light, likes, journey, (toolkit), trophy */
   photoVideo: "",          /* e.g. "nada-move.mp4" — a white-background clip of you; plays instead of the photo */
   /* your reels & videos: video file (in work/), optional poster image, title, and a line */
   reels: [
@@ -529,54 +768,100 @@ const DATA = {
     { poster:"reel-flosy-p", url:"https://www.instagram.com/60arabia/reel/DgVbS95PTGv/", title:"يا فلوسي", note:"AI video · 60 Arabia · watch on Instagram" },
     { video:"reel-1.mp4", poster:"reel-1-p", title:"Tareela Warraq", note:"AI short film · 60 Arabia" },
     { video:"reel-2.mp4", poster:"reel-2-p", title:"عايز شركتك تنجح؟", note:"Motion video · 60 Arabia" },
-    { video:"reel-3.mp4", poster:"reel-3-p", title:"9 متحدثين", note:"Event promo · 60 Arabia" }
+    { video:"reel-3.mp4", poster:"reel-3-p", title:"9 متحدثين", note:"Event promo · 60 Arabia" },
+    { video:"reel-n3.mp4", poster:"reel-n3-p", title:"Eid Mubarak", note:"AI animation" },
+    { video:"reel-n2.mp4", poster:"reel-n2-p", title:"Sand Valley", note:"AI ad film", wide:true },
+    { video:"reel-n6.mp4", poster:"reel-n6-p", title:"Sunrise · Eid al-Adha", note:"AI ad film", wide:true },
+    { video:"reel-n4.mp4", poster:"reel-n4-p", title:"The tomato queen", note:"AI animation" },
+    { video:"reel-n5.mp4", poster:"reel-n5-p", title:"Dr. Ayman Fawzy", note:"AI character video" },
+    { video:"reel-n1.mp4", poster:"reel-n1-p", title:"Eid al-Adha", note:"AI short film", wide:true },
+    { video:"reel-n7.mp4", poster:"reel-n7-p", title:"The golden elephant", note:"AI film", wide:true },
+    { poster:"anf-reel-1", url:"https://www.instagram.com/anfnonwovenfabrics/reel/DfxrxRvkVAX/", title:"ANF · عندك مصنع؟", note:"Reel · ANF" },
+    { poster:"anf-reel-2", url:"https://www.instagram.com/anfnonwovenfabrics/reel/Dfxw3YMR0BW/", title:"ANF · صاحب المصنع", note:"Reel · ANF" },
+    { poster:"anf-reel-3", url:"https://www.instagram.com/anfnonwovenfabrics/reel/De7XO4yRik0/", title:"ANF · Spunlace", note:"Reel · ANF" },
+    { poster:"anf-reel-4", url:"https://www.instagram.com/anfnonwovenfabrics/reel/DgKzWQijOHY/", title:"ANF · PAPER-ME 2026", note:"Event coverage · ANF" }
   ],
   resume:    "Nada_Yasser_CV.pdf",
   about: {
     title: ["Creative with", "strategy."],
-    text:  "Mass Communication graduate (Advertising & PR, Excellent with honors) based in Cairo. I design user-centered apps in Figma and create social media content, montages, AI videos and AI-powered visuals.",
+    text:  "Hi, I’m Nada Yasser, a passionate UI/UX Designer with a background in Advertising and PR. I focus on designing intuitive and visually engaging digital experiences that connect users with brands seamlessly, blending creativity, strategy, and functionality in every project. I also create social media content, montages, AI videos and AI-powered visuals.",
+    services: ["Printed materials design","App & web design","Digital marketing","Video editing"],
     facts: [ {n:"3", l:"Current roles"}, {n:"2nd", l:"AIM Awards"}, {n:"45+", l:"Designs here"} ]
   },
   projects: [
-    { name:"Wanas", badge:"Digital Team Leader", desc:"A care app connecting elderly people, mothers and patients with trusted companions. Honored by the Ministry of Youth & Sports.",
-      tags:["UI/UX","Brand identity","Content plan","Social media"], link:"https://linktr.ee/Wanass",
+    { name:"Wanas", badge:"Digital Team Leader", desc:"Wanas is a mobile application that provides support and care solutions for elderly people, mothers, and patients. It aims to reduce loneliness by connecting them with trusted companions who offer emotional support and daily assistance through a simple and friendly platform.",
+      concept:"I developed the app’s core idea and slogan “إنت مش لوحدك” to communicate the brand’s mission of support and connection.",
+      tags:["UI & UX Designer","Brand Identity","Graphic Designer","Digital marketing","Brand Concept & Creative Direction"],
+      groups:[ {t:"Screens", i:["wanas-screen-1","wanas-screen-2","wanas-screen-3","wanas-screen-4","wanas-screen-5","wanas-screen-6","wanas-screen-7"]},
+               {t:"ID Holder", i:["wanas-brand-4","wanas-brand-2","wanas-brand-3"]},
+               {t:"Brand", i:["wanas-brand-1"]},
+               {t:"Digital marketing", i:["wanas-social-1","wanas-social-2","wanas-social-3","wanas-social-4"]} ], link:"https://linktr.ee/Wanass",
       cover:["wanas-screen-2","wanas-screen-1","wanas-screen-5"],
       all:["wanas-screen-1","wanas-screen-2","wanas-screen-3","wanas-screen-4","wanas-screen-5","wanas-screen-6","wanas-screen-7","wanas-brand-1","wanas-brand-2","wanas-brand-3","wanas-brand-4","wanas-social-1","wanas-social-2","wanas-social-3","wanas-social-4"] },
-    { name:"Al Asema", badge:"2nd place · AIM Awards", desc:"Our very first app, and our own idea from start to finish: an AI-powered app for life in the New Administrative Capital. I ran its social media and designed the branding and roll-ups.",
-      tags:["Social media","Branding","Roll-up","UI/UX"], link:"https://linktr.ee/al_asema",
+    { name:"Al Asema", badge:"2nd place · AIM Awards", desc:"Al Asema is an innovative AI-powered mobile application designed to make life in the New Administrative Capital smarter and easier. The app provides a wide range of services for both residents and visitors, from navigation and facility booking to real-time updates about events, government services, and smart home integrations. It aims to connect people with everything the city offers in one intelligent digital platform.",
+      tags:["UI & UX Designer","Brand Identity","Graphic Designer","Digital marketing"],
+      groups:[ {t:"Screens", i:["asema-screen-1","asema-screen-2","asema-screen-3","asema-screen-4","asema-screen-5"]},
+               {t:"Roll-up", i:["asema-rollup-1"]},
+               {t:"Digital marketing", i:["asema-social-1","asema-social-2","asema-social-3","asema-social-4"]} ], link:"https://linktr.ee/al_asema",
       cover:["asema-screen-3","asema-screen-1","asema-social-3"],
       all:["asema-screen-1","asema-screen-2","asema-screen-3","asema-screen-4","asema-screen-5","asema-social-1","asema-social-2","asema-social-3","asema-social-4","asema-rollup-1"] },
-    { name:"Bazaar", badge:"UI/UX & marketing", desc:"A marketplace for local Egyptian brands — user research, wireframes, prototypes and a clean, youthful UI.",
-      tags:["User research","Wireframes","Prototype","Figma"], link:"",
+    { name:"Bazaar", badge:"UI/UX & marketing", desc:"Bazaar is a modern marketplace app that promotes and supports local Egyptian brands. It connects both buyers and sellers, helping users easily discover Egyptian products while empowering local sellers to market their brands effectively. The app features a trendy, youth-oriented design that reflects the spirit of modern shopping and encourages people to support local businesses in a stylish, simple, and smart way.",
+      tags:["UI & UX Designer","Brand Identity"],
+      groups:[ {t:"Screens", i:["bazaar-screen-1","bazaar-screen-2","bazaar-screen-3","bazaar-screen-4"]} ], link:"",
       cover:["bazaar-screen-1","bazaar-screen-2","bazaar-screen-3"],
       all:["bazaar-screen-1","bazaar-screen-2","bazaar-screen-3","bazaar-screen-4"] }
   ],
   gallery: [
-    {img:"arabia-post-1", label:"60 Arabia · post"}, {img:"post-1", label:"SM post"}, {img:"brochure-1", label:"Brochure"},
-    {img:"post-2", label:"SM post"}, {img:"flyer-1", label:"Flyer"}, {img:"arabia-post-2", label:"60 Arabia · post"},
-    {img:"post-3", label:"SM post"}, {img:"brochure-2", label:"Brochure"}, {img:"post-4", label:"SM post"},
-    {img:"post-5", label:"SM post"}, {img:"asema-rollup-1", label:"Roll-up"}
+    {img:"arabia-post-1", label:"60 Arabia · post"}, {img:"post-1", label:"SM post"}, {img:"post-2", label:"SM post"},
+    {img:"arabia-post-2", label:"60 Arabia · post"}, {img:"post-3", label:"SM post"}, {img:"post-4", label:"SM post"},
+    {img:"post-5", label:"SM post"},
+    {img:"anf-post-1", label:"ANF"}, {img:"anf-post-2", label:"ANF"}, {img:"anf-post-3", label:"ANF"}, {img:"anf-post-4", label:"ANF"},
+    {img:"anf-post-5", label:"ANF"}, {img:"anf-post-6", label:"ANF"}, {img:"anf-post-7", label:"ANF"}, {img:"anf-post-8", label:"ANF"},
+    {img:"anf-post-9", label:"ANF"}, {img:"anf-post-10", label:"ANF"}, {img:"anf-post-11", label:"ANF"}, {img:"anf-post-12", label:"ANF"}
+  ],
+  carousels: [ {label:"ANF · carousel", imgs:["anf-car-1","anf-car-2","anf-car-3","anf-car-4","anf-car-5","anf-car-6"]} ],
+  /* printed pieces: their own section, not social posts */
+  print: [
+    {img:"brochure-1", label:"Tri-fold brochure · Source Beauty", kind:"trifold"},
+    {img:"brochure-2", label:"Tri-fold brochure · Source Beauty", kind:"trifold"},
+    {img:"wanas-flyer-front", back:"wanas-flyer-back", label:"Flyer, front & back · Wanas", kind:"pair"},
+    {img:"flyer-1", label:"Flyer · Pablo & Abdo", kind:"flyer", ar:.707},
+    {img:"asema-rollup-1", label:"Roll-up · Al Asema", kind:"rollup", ar:.457},
+    {img:"wanas-brand-2", back:"wanas-brand-3", label:"ID card, front & back · Wanas", kind:"idcard"},
+    {img:"wanas-brand-4", label:"ID holder on lanyard · Wanas", kind:"idcard"}
   ],
   /* add each account you manage: name, platform, link */
   accounts: [
-    { name:"60 Arabia", platform:"Content, design & AI videos", url:"https://60arabia.com/ar",
+    { name:"60 Arabia", logo:"logo-60arabia", platform:"Content, design & AI videos", url:"https://60arabia.com/ar",
       links:[ {n:"Website",u:"https://60arabia.com/ar"}, {n:"Instagram",u:"https://www.instagram.com/60arabia"}, {n:"Facebook",u:"https://www.facebook.com/60arabia"}, {n:"TikTok",u:"https://www.tiktok.com/@sixtyarabia"}, {n:"YouTube",u:"https://www.youtube.com/@sixtyarabia"}, {n:"X",u:"https://x.com/60_minsbusiness"}, {n:"LinkedIn",u:"https://www.linkedin.com/showcase/60-arabianews/"} ] },
-    { name:"Dr. Shereen Abdelghaffar", platform:"Facebook page", url:"https://www.facebook.com/Dr.ShereenAbdelghaffar" },
-    { name:"Pure Spot Events", platform:"Social media", url:"" },
-    { name:"ANF", platform:"SM management", url:"https://linktr.ee/anfnonwovenfabrics" },
-    { name:"Wanas", platform:"Brand & content", url:"https://linktr.ee/Wanass" },
-    { name:"Al Asema", platform:"Social media", url:"https://linktr.ee/al_asema" }
+    { name:"Dr. Shereen Abdelghaffar", logo:"logo-shereen", platform:"Facebook page", url:"https://www.facebook.com/Dr.ShereenAbdelghaffar" },
+    { name:"Pure Spot Events", logo:"logo-purespot", platform:"Social media", url:"https://www.facebook.com/pure.spot/" },
+    { name:"ANF", logo:"logo-anf", platform:"Posts, carousels, reels & event media coverage", url:"https://www.instagram.com/anfnonwovenfabrics",
+      links:[ {n:"Instagram",u:"https://www.instagram.com/anfnonwovenfabrics"}, {n:"TikTok",u:"https://www.tiktok.com/@anf.nonwoven.fabr"}, {n:"LinkedIn",u:"https://www.linkedin.com/company/anf-non-woven-fabrics/"}, {n:"All links",u:"https://linktr.ee/anfnonwovenfabrics"} ],
+ },
+    { name:"Wanas", logo:"logo-wanas", platform:"Brand & content", url:"https://linktr.ee/Wanass" },
+    { name:"Al Asema", logo:"logo-asema", platform:"Social media", url:"https://linktr.ee/al_asema" }
   ],
   /* oldest first — the year counts up as you scroll */
   journey: [
-    { year:"2021", when:"2021 – 2025", title:"B.A. Mass Communication", place:"Shorouk Academy · Excellent with honors" },
-    { year:"2025", when:"May 2025", title:"UI/UX Design — DEPI", place:"MCIT" },
+    { year:"2021", when:"2021 – 2025", title:"B.A. Mass Communication", place:"Shorouk Academy · Advertising & PR" },
+    { year:"2022", when:"Mar 2022", title:"Freelancers Training", place:"Microsoft" },
+    { year:"2022", when:"Jun 2022", title:"Fundamentals of Digital Marketing", place:"Google" },
+    { year:"2022", when:"Jul 2022", title:"Sales Representative", place:"Vanilla Shop" },
+    { year:"2023", when:"Jul 2023", title:"Sales Representative", place:"Sweet Home Real Estate" },
+    { year:"2023", when:"2023 – 2024", title:"Al Asema app · Social Media & Design", place:"Graduation project · later 2nd place at the AIM Awards" },
+    { year:"2024", when:"Jul 2024", title:"AI Career Essentials", place:"ALX" },
+    { year:"2024", when:"Sep 2024", title:"Leadership", place:"HP LIFE" },
+    { year:"2024", when:"2024 – 2025", title:"Wanas app · Digital Team Leader", place:"Graduation project · on TV and honored by the Ministry of Youth & Sports" },
+    { year:"2025", when:"May 2025", title:"UI/UX Design · DEPI", place:"MCIT" },
+    { year:"2025", when:"Sep 2025", title:"Graduated, Excellent with honors", place:"Shorouk Academy" },
     { year:"2025", when:"Oct 2025 – Now", title:"Social Media Specialist", place:"Pure Spot Events Management" },
     { year:"2026", when:"May 2026 – Now", title:"Content Creator & Designer", place:"60 Arabia" },
-    { year:"2026", when:"Sep 2026 – Now", title:"Freelance Designer & SM Manager", place:"ANF" }
+    { year:"2026", when:"Sep 2026 – Now", title:"Freelance Designer & SM Manager", place:"ANF" },
+    { year:"2026", when:"Nov 2026", title:"Star Employee", place:"Pure Spot Events" }
   ],
   tools: ["tool-1","tool-2","tool-3"],
-  skills: ["Figma","Adobe XD","Illustrator","Canva","CapCut","Reels","Video Montage","Photo Animation","Wireframing","Prototyping","Branding","Content Creation","Social Media","ChatGPT","Claude","Gemini","Veo 3","Nano Banana"],
+  skills: ["User Experience Research","Usability Testing","User Interface Design","Figma","Adobe XD","Illustrator","Canva","CapCut","Reels","Video Montage","Photo Animation","Wireframing","Prototyping","Branding","Content Creation","Social Media","ChatGPT","Claude","Gemini","Veo 3","Nano Banana"],
   stats: [ {n:"2",s:"nd",l:"AIM Awards"}, {n:"3",s:"",l:"Current roles"}, {n:"3",s:"",l:"App projects"}, {n:"5",s:"",l:"Courses"} ],
   // achievements, oldest first. "more" = extra photos shown in the lightbox
   awards: [
@@ -585,17 +870,18 @@ const DATA = {
     /* one event, two photos side by side in one frame (numbers = each photo's width / height) */
     {img:"award-tv-4", pair:["award-tv-1"], ratio:[.801,.967], t:"On TV, talking about Wanas", s:"Apr 2025 · National Media Authority (Maspero), Cairo", tv:true},
     {img:"award-4", t:"Business English", s:"May 2025 · MCIT"},
-    {img:"award-honor", t:"Honored for Wanas", s:"May 2025 · Ministry of Youth & Sports, Egyptian-European Media Youth Summit"},
+    {img:"award-honor", pair:["award-honor-2"], ratio:[1.0,1.834], t:"Honored for Wanas", s:"May 2025 · Ministry of Youth & Sports, Egyptian-European Media Youth Summit"},
     {img:"award-3", t:"2nd place, AIM Awards", s:"2025 · Al Asema app"},
     {img:"award-2", t:"Graduated with honors", s:"Sep 2025 · Shorouk Academy"},
     {img:"award-1", t:"Star Employee", s:"Nov 2026 · Pure Spot Events"}
   ],
   certificates: [
-    {t:"UI/UX Design (DEPI)", s:"MCIT · May 2025"},
-    {t:"Digital Marketing", s:"Google · Jun 2022"}, {t:"Freelancers Training", s:"Microsoft · Mar 2022"}
+    {img:"cert-depi", t:"UI & UX Web Designer · Digital Egypt Pioneers (DEPI)", s:"MCIT · Nov 2024 – May 2025"},
+    {img:"cert-freelance", t:"El-Freelancers Training", s:"Microsoft & Supreme Council of Universities · Mar 2022"},
+    {t:"Digital Marketing", s:"Google · Jun 2022"}
   ],
   email: "nadaayasser176@gmail.com",
-  socials: [ {name:"Behance",url:"https://www.behance.net/nadayasser88"}, {name:"LinkedIn",url:"https://www.linkedin.com/in/nada-yasser-560978252"}, {name:"Résumé",url:"Nada_Yasser_CV.pdf"}, {name:"+20 112 050 9797",url:"tel:+201120509797"} ]
+  socials: [ {name:"Behance",url:"https://www.behance.net/nadayasser88"}, {name:"LinkedIn",url:"https://www.linkedin.com/in/nada-yasser-560978252"}, {name:"My CV (PDF)",url:"Nada_Yasser_CV.pdf"}, {name:"+20 112 050 9797",url:"tel:+201120509797"} ]
 };
 /* ========================================================= */
 {
@@ -613,6 +899,7 @@ $('#intro').textContent = DATA.intro;
 $('#resumeBtn').href = DATA.resume;
 $('#aboutTitle').innerHTML = `${esc(DATA.about.title[0])}<br><span class="pink">${esc(DATA.about.title[1])}</span>`;
 $('#aboutText').textContent = DATA.about.text;
+if(DATA.about.services) $('#aboutText').insertAdjacentHTML('afterend',`<div class="svc"><b>What I offer</b>${DATA.about.services.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`);
 $('#facts').innerHTML = DATA.about.facts.map(f => `<div>${esc(f.n)}<small>${esc(f.l)}</small></div>`).join('');
 
 const N = DATA.projects.length;
@@ -623,49 +910,81 @@ $('#projects').innerHTML = DATA.projects.map((p,i) => `
       <h3 class="display">${esc(p.name)}</h3>
       <span class="badge">${esc(p.badge)}</span>
       <p>${esc(p.desc)}</p>
-      <div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      ${p.concept?`<p class="concept">${esc(p.concept)}</p>`:''}
+      <div class="chips"><b>Role</b>${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
       <div class="p-actions"><button data-open="${i}">View all ${p.all.length} designs</button>${p.link?`<a href="${esc(p.link)}" target="_blank">Project link ↗</a>`:''}</div>
     </div>
     <div class="fan reveal" data-open="${i}">
       ${p.cover.map(n=>`<img src="${IM(n)}" alt="${esc(p.name)} design">`).join('')}
       <span class="more">+${p.all.length - p.cover.length} more</span>
     </div>
+    ${p.groups?`<div class="pgroups reveal">${p.groups.map(g=>`<div class="pg"><h5>${esc(g.t)}</h5><div class="pgrow">${g.i.map(n=>`<img src="${IM(n)}" alt="${esc(p.name)} · ${esc(g.t)}" loading="lazy" data-pg="${i}" data-n="${n}">`).join('')}</div></div>`).join('')}</div>`:''}
   </article>`).join('');
 
 /* coverflow of social & print designs */
-const G = DATA.gallery; let cfi = 0;
-$('#cf').innerHTML = G.map((g,i) => `<figure data-i="${i}"><img src="${IM(g.img)}" alt="${esc(g.label)}"><figcaption>${esc(g.label)}</figcaption></figure>`).join('');
-const cfs = [...document.querySelectorAll('#cf figure')];
-function cf(){
-  cfs.forEach((f,i) => { let d = i - cfi; if (d > G.length/2) d -= G.length; if (d < -G.length/2) d += G.length;
-    const a = Math.abs(d);
-    f.style.transform = `translate(-50%,-50%) translateX(${d*58}%) translateZ(${-a*120}px) rotateY(${-d*32}deg) scale(${1-a*.08})`;
-    f.style.zIndex = 20 - a; f.style.opacity = a > 2 ? 0 : 1 - a*.15; f.style.pointerEvents = a > 2 ? 'none' : 'auto'; });
-  $('#cfCount').textContent = `${String(cfi+1).padStart(2,'0')} / ${String(G.length).padStart(2,'0')}`;
-}
-const cfGo = k => { cfi = (cfi + k + G.length) % G.length; cf(); };
-$('#cfPrev').onclick = () => { cfGo(-1); cfAuto(); }; $('#cfNext').onclick = () => { cfGo(1); cfAuto(); };
-let cfT; const cfAuto = () => { clearInterval(cfT); cfT = setInterval(() => cfGo(1), 2800); };
-cf(); cfAuto();
+const PR = DATA.print||[];
+/* print: a small showroom. Each piece stands as the real object would: the brochure folded in three, the roll-up on its stand, flyers tilted with a shadow */
+const PRL = PR.flatMap(p=>p.back?[{img:p.img,label:p.label+' (front)'},{img:p.back,label:p.label+' (back)'}]:[{img:p.img,label:p.label}]);
+const prObj=p=>{ const u=`url('${IM(p.img)}')`;
+  if(p.kind==='trifold') return `<div class="tri" style="--img:${u}"><i></i><i></i><i></i></div>`;
+  if(p.kind==='rollup') return `<div class="roll" style="--ar:${p.ar}"><img src="${IM(p.img)}" alt="" loading="lazy"><span class="pole"></span><span class="base"></span></div>`;
+  if(p.kind==='pair') return `<div class="pair"><img class="bk" src="${IM(p.back)}" alt="" loading="lazy"><img class="fr" src="${IM(p.img)}" alt="" loading="lazy"></div>`;
+  return `<div class="card" style="--ar:${p.ar||.707}"><img src="${IM(p.img)}" alt="" loading="lazy"></div>`; };
+/* print: a 3D ring of the real pieces, turning slowly. Drag or swipe to spin it, tap a piece to see it full size */
+{ const kinds={trifold:'Brochure',pair:'Flyer',flyer:'Flyer',rollup:'Roll-up',idcard:'ID holder'}, cnt={};
+  PR.forEach(p=>{ const k=kinds[p.kind]||'Print'; cnt[k]=(cnt[k]||0)+1; });
+  $('#pkinds').innerHTML = `<b>${PR.length}</b><span>printed pieces</span>` + Object.entries(cnt).map(([k,n])=>`<i>${n} ${k}${n>1?'s':''}</i>`).join('');
+  const items=PR.filter(p=>p.kind!=='idcard'); const n=items.length;
+  $('#print-grid').innerHTML = `<div class="ring3"><div class="ring" id="ring" style="--n:${n}">${items.map((it,i)=>`<figure class="rp${it.back?' two':''}" data-pr="${PRL.findIndex(q=>q.img===it.img)}" style="--i:${i}">${it.back?`<div class="flip" style="animation-delay:${i*.7}s"><img class="fa" src="${IM(it.img)}" alt="${esc(it.label)} front"><img class="fb" src="${IM(it.back)}" alt="${esc(it.label)} back"></div><span class="fbadge">front &amp; back</span>`:`<img src="${IM(it.img)}" alt="${esc(it.label)}">`}<figcaption>${esc(it.label)}</figcaption></figure>`).join('')}</div><div class="rfloor"></div></div><p class="rhint">Drag to spin · tap a piece to open it</p>
+  ${(()=>{ const c=PR.find(p=>p.kind==='idcard'&&p.back); if(!c) return ''; return `<div class="lany reveal"><div class="lstrap"></div><div class="lclip"></div><div class="lcard" data-pr="${PRL.findIndex(q=>q.img===c.img)}"><div class="lin"><img class="fa" src="${IM(c.img)}" alt="ID card front"><img class="fb" src="${IM(c.back)}" alt="ID card back"></div></div><div class="ltext"><b>ID card holder</b><span>Wanas · front &amp; back. Tap to flip it.</span></div></div>`; })()}`;
+  const ring=$('#ring'), rps=[...ring.children]; let ang=0, vel=-.12, drag=null, last=0, moved=0;
+  const lay=()=>{ const w=rps[0].offsetWidth, R=Math.round((w+40)/(2*Math.tan(Math.PI/n))); ring.style.setProperty('--R',R+'px'); };
+  lay(); addEventListener('resize',lay);
+  (function spin(t){ const dt=Math.min(50,t-(last||t)); last=t; if(!drag) ang+=vel*dt/16;
+    ring.style.transform=`translateZ(calc(var(--R) * -1)) rotateX(-9deg) rotateY(${ang}deg)`;
+    rps.forEach((f,i)=>{ const a=((i*360/n+ang)%360+360)%360, c=Math.cos(a*Math.PI/180); f.style.opacity=(.35+.65*(c+1)/2).toFixed(2); f.style.filter=`brightness(${(.75+.25*(c+1)/2).toFixed(2)})`; f.style.zIndex=Math.round(c*10)+10; f.classList.toggle('front',c>.93); });
+    requestAnimationFrame(spin); })(0);
+  const r3=ring.parentNode;
+  r3.addEventListener('pointerdown',e=>{ drag={x:e.clientX,a:ang}; moved=0; });
+  addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x; moved=Math.max(moved,Math.abs(dx)); ang=drag.a+dx*.4; });
+  addEventListener('pointerup',e=>{ if(!drag) return; const dx=e.clientX-drag.x; vel=dx<0?-.12:.12; drag=null; });
+  const lc=document.querySelector('.lcard'); if(lc) lc.addEventListener('click',e=>{ e.stopPropagation(); lc.classList.toggle('back'); },true);
+  r3.addEventListener('click',e=>{ if(moved>6){ e.stopPropagation(); e.preventDefault(); } },true); }
+const G = DATA.gallery;
+/* posts: a tilted 3D wall, three columns sliding up and down forever (each post in one column only) */
+$('#pN').textContent = G.length+'+';
+{ const cols=[[],[],[]]; G.forEach((g,i)=>cols[i%3].push(i));
+  $('#pwall').innerHTML = `<div class="pplane">${cols.map((c,n)=>{ const one=c.map(i=>`<figure data-i="${i}"><img src="${IM(G[i].img)}" alt="${esc(G[i].label)}"></figure>`).join(''); return `<div class="pcol${n%2?' dn':''}" style="--d:${[34,40,37][n]}s">${one+one}</div>`; }).join('')}</div>`;
+  const W=$('#pwall'); W.addEventListener('touchstart',()=>W.classList.add('hold'),{passive:true}); W.addEventListener('touchend',()=>setTimeout(()=>W.classList.remove('hold'),1500),{passive:true}); }
+/* carousels: the slides side by side, so the panorama reads as one */
+$('#cars').innerHTML = (DATA.carousels||[]).map((c,k)=>`<div class="car reveal"><h5>${esc(c.label)} · ${c.imgs.length} slides that join into one picture</h5>
+  <div class="pano" style="--n:${c.imgs.length}">${c.imgs.map((n,j)=>`<img src="${IM(n)}" alt="${esc(c.label)} slide ${j+1}" data-car="${k}" data-j="${j}">`).join('')}<span class="pframe"></span></div>
+  <div class="pnums">${c.imgs.map((n,j)=>`<i>${j+1}</i>`).join('')}</div>
+  <div class="pphone"><div class="pscreen"><div class="pslide" style="--n:${c.imgs.length}">${c.imgs.map(n=>`<img src="${IM(n)}" alt="">`).join('')}</div></div><span class="pdots">${c.imgs.map(()=>'<i></i>').join('')}</span><small>as people swipe it on Instagram</small></div></div>`).join('');
+document.querySelectorAll('.car').forEach(car=>{ const n=car.querySelectorAll('.pano img').length; let j=0; const fr=car.querySelector('.pframe'), sl=car.querySelector('.pslide'), ds=[...car.querySelectorAll('.pdots i')], ns=[...car.querySelectorAll('.pnums i')];
+  const go=()=>{ fr.style.transform=`translateX(${j*100}%)`; sl.style.transform=`translateX(${-j*100}%)`; ds.forEach((d,k)=>d.classList.toggle('on',k===j)); ns.forEach((d,k)=>d.classList.toggle('on',k===j)); };
+  go(); setInterval(()=>{ j=(j+1)%n; go(); },1700); });
 
 $('#accts').innerHTML = DATA.accounts.map(a => { const ini = a.name.replace(/^Dr\.\s*/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  if(a.links) return `<div class="acct reveal wide"><span class="av">${esc(ini)}</span><div><b>${esc(a.name)}</b><small>${esc(a.platform)}</small><div class="lk">${a.links.map(l=>`<a href="${esc(l.u)}" target="_blank">${esc(l.n)}</a>`).join('')}</div></div></div>`;
-  const inner = `<span class="av">${esc(ini)}</span><div><b>${esc(a.name)}</b><small>${esc(a.platform)}</small></div>${a.url?'<span class="go">↗</span>':''}`;
+  const AV = a.logo ? `<span class="av lg"><img src="${IM(a.logo)}" alt="${esc(a.name)} logo"></span>` : `<span class="av">${esc(ini)}</span>`;
+  const SH = a.posts ? `<div class="aposts"><h5>Posts</h5><div class="pgrow">${a.posts.map(n=>`<img src="${IM(n)}" alt="${esc(a.name)} post" loading="lazy" data-ap="${esc(a.name)}" data-n="${n}">`).join('')}</div>${a.carousel?`<h5>Carousel · swipe</h5><div class="pgrow car">${a.carousel.map(n=>`<img src="${IM(n)}" alt="${esc(a.name)} carousel" loading="lazy" data-ap="${esc(a.name)}" data-n="${n}">`).join('')}</div>`:''}</div>` : '';
+  if(a.links) return `<div class="acct reveal wide">${AV}<div><b>${esc(a.name)}</b><small>${esc(a.platform)}</small><div class="lk">${a.links.map(l=>`<a href="${esc(l.u)}" target="_blank">${esc(l.n)}</a>`).join('')}</div>${SH}</div></div>`;
+  const inner = `${AV}<div><b>${esc(a.name)}</b><small>${esc(a.platform)}</small></div>${a.url?'<span class="go">↗</span>':''}`;
   return a.url ? `<a class="acct reveal" href="${esc(a.url)}" target="_blank">${inner}</a>` : `<div class="acct reveal">${inner}</div>`; }).join('');
 $('#timeline').innerHTML = DATA.journey.map(j => `<div class="item" data-year="${esc(j.year)}"><div class="when">${esc(j.when)}</div><h4>${esc(j.title)}</h4><p>${esc(j.place)}</p></div>`).join('');
 $('#year').textContent = DATA.journey[0]?.year || '';
-$('#journey').style.height = `calc(100vh + ${(DATA.journey.length-1)*55}vh)`;
+$('#journey').style.height = `calc(100vh + ${(DATA.journey.length-1)*30}vh)`;
 $('#tools').innerHTML = DATA.tools.map(t => `<img src="${IM(t)}" alt="tool">`).join('');
 const mq = DATA.skills.map(s=>`<span>${esc(s)}</span>`).join('');
 $('#marquee').innerHTML = mq + mq;
 $('#orbit').innerHTML = DATA.skills.map(s=>`<span>${esc(s)}</span>`).join('');
 const AW=[], AWi=[]; DATA.awards.forEach(a=>{ AWi.push(AW.length); [a.img,...(a.pair||[]),...(a.more||[])].forEach(n=>AW.push({img:n,label:a.t})); });
 $('#wall').innerHTML = DATA.awards.map((a,i)=>`<div class="pol reveal${a.pair?' wide':''}" data-aw="${AWi[i]}">${a.pair ? `<div class="duo">${[a.img,...a.pair].map((n,k)=>`<img src="${IM(n)}" alt="${esc(a.t)}" loading="lazy" style="flex:${a.ratio[k]}">`).join('')}</div>` : `<img src="${IM(a.img)}" alt="${esc(a.t)}" loading="lazy">`}${a.tv?'<span class="tv">📺 On TV</span>':''}${a.more?`<span class="more">+${a.more.length}</span>`:''}<b>${esc(a.t)}</b><small>${esc(a.s)}</small><span class="n">${String(i+1).padStart(2,'0')}</span></div>`).join('');
-$('#certs').innerHTML = DATA.certificates.map(c => `<div class="cert reveal"><span class="ck">✓</span><div><b>${esc(c.t)}</b><small>${esc(c.s)}</small></div></div>`).join('');
+$('#certs').innerHTML = DATA.certificates.map((c,i) => c.img ? `<figure class="certi reveal" style="--r:${[-2,1.5,-1][i%3]}deg" data-cert="${i}"><img src="${IM(c.img)}" alt="${esc(c.t)}"><span class="seal">★</span><figcaption><b>${esc(c.t)}</b><small>${esc(c.s)}</small></figcaption></figure>` : `<div class="certp reveal" style="--r:${[-4,2,-2][i%3]}deg"><span class="seal">★</span><small class="ct">Certificate</small><b>${esc(c.t)}</b><small>${esc(c.s)}</small></div>`).join('');
 const [u, d] = DATA.email.split('@');
 $('#mail').href = 'mailto:' + DATA.email;
-$('#mail').innerHTML = `${esc(u)}<br><span>@${esc(d||'')}</span>`;
-$('#socials').innerHTML = DATA.socials.map(s=>`<a href="${esc(s.url)}" target="_blank">${esc(s.name)}<span>↗</span></a>`).join('');
+$('#mail').innerHTML = `${esc(u)}<span>@${esc(d||'')}</span>`;
+$('#socials').innerHTML = DATA.socials.map(s=>`<a href="${esc(s.url)}"${/^(tel|mailto):/.test(s.url)?'':' target="_blank" rel="noopener"'}>${esc(s.name)}<span>↗</span></a>`).join('');
 $('#copy').textContent = `© ${new Date().getFullYear()} ${DATA.fullName}`;
 $('#portrait').innerHTML = `<div class="tilt"><div class="body">
   <div class="real">${DATA.photoVideo ? `<video src="${VID(DATA.photoVideo)}" poster="${IM(DATA.photo)}" autoplay muted loop playsinline></video>` : `<img src="${IM(DATA.photo)}" alt="${esc(DATA.fullName)}">`}</div>
@@ -675,18 +994,19 @@ $('#portrait').innerHTML = `<div class="tilt"><div class="body">
 const R = DATA.reels; let ri = 0;
 if (!R.length) { $('#reels').remove(); document.querySelector('nav a[data-s="reels"]').remove(); }
 else {
-  $('#reels-stage').innerHTML = R.map((r,i) => `<div class="phone" data-r="${i}">${r.video?`<video src="${VID(r.video)}" ${r.poster?`poster="${IM(r.poster)}"`:''} muted loop playsinline preload="metadata"></video>`:`<img src="${IM(r.poster)}" alt="${esc(r.title)}"><span class="ext">Instagram ↗</span>`}<span class="mine">Made by me</span><span class="play">${r.video?'▶':'↗'}</span><div class="meta"><b>${esc(r.title)}</b>${esc(r.note||'')}</div></div>`).join('');
-  const ph = [...document.querySelectorAll('.phone')];
-  window.reel = () => { ph.forEach((p,i) => { let d=i-ri; if(d>R.length/2)d-=R.length; if(d<-R.length/2)d+=R.length; const a=Math.abs(d);
-      p.style.transform=`translateX(${d*62}%) rotateY(${-d*18}deg) scale(${1-a*.14})`; p.style.zIndex=10-a; p.style.opacity=a>2?0:1; p.style.filter=a?'saturate(.7) brightness(.92)':'none';
-      const v=p.querySelector('video'); if(v){ if(a===0) v.play().catch(()=>{}); else v.pause(); } });
-    $('#rCount').textContent=`${String(ri+1).padStart(2,'0')} / ${String(R.length).padStart(2,'0')}`;
-    document.querySelector('.reel-nav').style.display = R.length>1?'':'none'; };
-  const stage=$('#reels-stage'), swipe=()=>innerWidth<=640;
-  const go=k=>{ ri=(k+R.length)%R.length; if(swipe()) stage.scrollTo({left:ph[ri].offsetLeft-(stage.clientWidth-ph[ri].offsetWidth)/2,behavior:'smooth'}); reel(); };
-  $('#rPrev').onclick=()=>go(ri-1); $('#rNext').onclick=()=>go(ri+1);
-  stage.addEventListener('scroll',()=>{ if(!swipe()) return; const c=stage.scrollLeft+stage.clientWidth/2; let b=0,bd=1e9; ph.forEach((p,i)=>{const d=Math.abs(p.offsetLeft+p.offsetWidth/2-c); if(d<bd){bd=d;b=i;}}); if(b!==ri){ri=b; reel();} },{passive:true});   /* phone: the reel in the middle plays */
-  reel();
+  /* videos as a moving wall: three rows sliding in turns, each row repeats so it never ends */
+  $('#vN').textContent=R.length+'+';
+  const tile=(r,i)=>`<button class="vc${r.wide?' wide':''}" data-v="${i}" aria-label="${esc(r.title)}"><img src="${IM(r.poster)}" alt="" loading="lazy"><i>${r.url?'↗':'▶'}</i><span>${esc(r.title)}</span></button>`;
+  const more=`<div class="vc more" aria-hidden="true">+ many<br>more</div>`;
+  /* split the videos over three rows so no video is in two rows at once */
+  const wide=R.map((r,i)=>r.wide?i:-1).filter(i=>i>=0), tall=R.map((r,i)=>r.wide?-1:i).filter(i=>i>=0), rows=[[],[],[]];
+  tall.forEach((k,n)=>rows[n%3].push(k)); wide.forEach((k,n)=>rows[(n+2)%3].splice(1,0,k));
+  /* each row has its own videos (none shared with the rows above or below) and loops forever */
+  $('#vWall').innerHTML=rows.map((o,n)=>{ const one=o.map(k=>tile(R[k],k)).join('')+(n===2?more:''); return `<div class="vrow${n%2?' rev':''}" style="--d:${[48,58,52][n]}s">${one+one}</div>`; }).join('');
+  const W=$('#vWall'); W.addEventListener('touchstart',()=>W.classList.add('hold'),{passive:true}); W.addEventListener('touchend',()=>setTimeout(()=>W.classList.remove('hold'),1500),{passive:true});
+  W.onclick=e=>{ const c=e.target.closest('.vc[data-v]'); if(!c) return; const r=R[+c.dataset.v];
+    if(r.url) return window.open(r.url,'_blank');
+    const V=R.filter(x=>x.video); open(V.map(x=>({video:x.video,label:x.title})),V.indexOf(r)); };
 }
 /* number the sections in order */
 document.querySelectorAll('section .label b').forEach((b,i)=>b.textContent=`(${String(i+1).padStart(2,'0')})`);
@@ -694,12 +1014,12 @@ document.querySelectorAll('section .label b').forEach((b,i)=>b.textContent=`(${S
 const TMINI = DATA.walk ? `<canvas class="mini tm walkc solo" width="432" height="708" aria-label="${esc(DATA.fullName)} cartoon"></canvas>` : DATA.toon ? `<img class="mini tm" src="${IM(DATA.toon.prefix+String(DATA.toon.count>>1).padStart(2,'0'))}" alt="${esc(DATA.fullName)} cartoon">` : MINI;
 $('#hero .L').insertAdjacentHTML('afterbegin', MINI);
 const WALK = DATA.walk ? `<div class="walkway">${TMINI}</div>` : TMINI;   /* phone: she walks down the page with you */
-['#about .R','.work-intro','#gallery .R','#reels .L','#clients .L','#journey .R','#awards .R'].forEach(s => { const el=$(s); if(!el) return;
+['#about .R','.work-intro','#gallery .R','#print .L','#reels .L','#clients .L','#journey .R','#awards .R'].forEach(s => { const el=$(s); if(!el) return;
   /* phone: split screen, the words on the left and her on the right */
   const sp=document.createElement('div'); sp.className='split'+(document.querySelectorAll('.split').length%2?' flip':'');   /* sides alternate, so she crosses the page */ const st=document.createElement('div'); st.className='splitT';
   const first=el.querySelector(':scope > .label')||el.firstElementChild; el.insertBefore(sp,first);
   let n=first; while(n && (n.matches('.label,h2,p,.work-intro *'))){ const nx=n.nextElementSibling; st.appendChild(n); n=nx; if(n && !n.matches('p')) { if(st.querySelector('h2')) break; } }
-  sp.appendChild(st); sp.insertAdjacentHTML('beforeend', WALK); sp.insertAdjacentHTML('beforebegin','<div class="lane-band" aria-hidden="true"></div>'); });
+  sp.appendChild(st); sp.insertAdjacentHTML('beforeend', WALK); sp.insertAdjacentHTML('afterend',`<div class="stage" data-sec="${el.closest('section').id}" aria-hidden="true"><canvas width="432" height="708"></canvas></div>`); sp.insertAdjacentHTML('beforebegin','<div class="lane-band" aria-hidden="true"></div>'); });
 $('#orbit').insertAdjacentHTML('beforebegin', `<img class="mini solo meorb" src="${IM('me-orbit')}" alt="${esc(DATA.fullName)} cartoon">`);   /* the skills orbit around her */
 $('#contact .bottom').insertAdjacentHTML('beforebegin', `<img class="mini solo mereal" src="${IM('me-contact')}" alt="${esc(DATA.fullName)}">`);   /* a real photo to say hi */
 
@@ -761,20 +1081,21 @@ addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',()
    when you stop scrolling she stops on that frame. After the last clip she holds her last pose. */
 if(DATA.walk){ document.body.classList.add('walk');
   const W=DATA.walk, total=W.clips.reduce((a,b)=>a+b,0), starts=[]; W.clips.reduce((a,n,i)=>(starts[i]=a,a+n),0);
-  const fr=Array.from({length:total},()=>new Image()), order=[];
-  [12,4,1].forEach(st=>{ for(let i=0;i<total;i+=st) if(!order.includes(i)) order.push(i); }); if(!order.includes(total-1)) order.splice(1,0,total-1);
-  let q=0; const next=()=>{ if(q>=order.length) return; const i=order[q++], im=fr[i]; im.onload=im.onerror=next; im.src=W.prefix+String(i+1).padStart(3,'0')+'.webp'; };
-  for(let k=0;k<6;k++) next();   /* 6 downloads at a time, the most useful frames first */
-  const ready=i=>fr[i].complete&&fr[i].naturalWidth>0;
-  const PXD={hero:74,about:25,work:79,gallery:22,reels:81,clients:79,journey:22,toolkit:70,awards:22,contact:77};
-  const PXM={hero:80,about:80,work:20,gallery:80,reels:20,clients:80,journey:20,toolkit:50,awards:80,contact:50};   /* phone: she crosses to the empty side of each section */
+  const PER=W.per||10, sheets=Array.from({length:Math.ceil(total/PER)},()=>new Image()), order=[];
+  const fr=Array.from({length:total},(_,i)=>({s:sheets[Math.floor(i/PER)], x:(i%PER)*432}));   /* each frame = its sheet + where it sits on it */
+  [3,1].forEach(st=>{ for(let i=0;i<sheets.length;i+=st) if(!order.includes(i)) order.push(i); });
+  let q=0; const next=()=>{ if(q>=order.length) return; const i=order[q++], im=sheets[i]; im.onload=im.onerror=next; im.src=W.prefix+String(i+1).padStart(2,'0')+'.webp'; };
+  for(let k=0;k<4;k++) next();   /* 4 downloads at a time, spread over the whole film first */
+  const ready=i=>fr[i].s.complete&&fr[i].s.naturalWidth>0;
+  const PXD={hero:74,about:25,work:79,gallery:22,print:79,reels:81,clients:79,journey:22,toolkit:70,awards:22,contact:77};
+  const PXM={hero:80,about:80,work:20,gallery:80,print:20,reels:20,clients:80,journey:20,toolkit:50,awards:80,contact:50};   /* phone: she crosses to the empty side of each section */
   let PX=PXD;
   const clipF=(k,t)=> k<W.clips.length ? starts[k]+t*(W.clips[k]-1) : total-1;
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   const big=$('#portrait .walkc'), bx=big.getContext('2d'), pt=$('#portrait');
   const draw=(cv,i)=>{ i=Math.max(0,Math.min(total-1,Math.round(i)));
     let j=-1; for(let d=0; d<total; d++){ if(i-d>=0&&ready(i-d)){j=i-d;break;} if(i+d<total&&ready(i+d)){j=i+d;break;} }   /* not loaded yet: show the nearest frame that is */
-    if(j<0 || cv._f===j) return; const g=cv.getContext('2d'); g.clearRect(0,0,cv.width,cv.height); g.drawImage(fr[j],0,0,cv.width,cv.height); cv._f=j; };
+    if(j<0 || cv._f===j) return; const g=cv.getContext('2d'); g.clearRect(0,0,cv.width,cv.height); g.drawImage(fr[j].s,fr[j].x,0,432,708,0,0,cv.width,cv.height); cv._f=j; };
   let cf=0, cx=74, cs=1, tov=false, tAt=0;
   /* phone: no words ever sit on her. If any text is where she stands, she steps out until it has passed */
   const textOver=()=>{ const now=performance.now(); if(now-tAt<150) return tov; tAt=now;
@@ -786,30 +1107,72 @@ if(DATA.walk){ document.body.classList.add('walk');
   function goal(){ const y=scrollY; let i=0; while(i<secs.length-1 && secs[i+1].offsetTop<=y+1) i++;
     const s=secs[i], n=secs[i+1]; const t=n ? Math.max(0,Math.min(1,(y-(n.offsetTop-innerHeight))/innerHeight)) : 0;   /* she moves during the last screen before the next section */
     const a=PX[s.id]??74, b=n?(PX[n.id]??a):a;
-    const sc=k=>k>W.clips.length?.7:1, sa=sc(i), sb=n?sc(i+1):sa;   /* sections without their own clip yet: smaller, so she never covers the work */
-    return {f:clipF(i,t), x:a+(b-a)*ease(t), s:sa+(sb-sa)*ease(t)}; }
+    const DI={hero:0,about:1,work:2,gallery:3,print:3,reels:4,clients:5,journey:6,toolkit:7,awards:8,contact:9}, di=DI[s.id]??i;   /* print sits between designs and reels: she holds her pose there */
+    const sc=k=>k>W.clips.length?.7:1, sa=sc(di), sb=n?sc(DI[n.id]??i+1):sa;   /* sections without their own clip yet: smaller, so she never covers the work */
+    return {f:s.id==='print'?clipF(3,1):clipF(di,t), x:a+(b-a)*ease(t), s:sa+(sb-sa)*ease(t)}; }
+  /* phone: one of her at a time, on the stage under the title. Scrolling brings her in from the right (real side-on steps,
+     facing the way she walks), she stops in the middle and does the section's action (it plays on its own, and catches up
+     if you scroll fast), then your scroll walks her out to the left. Scroll back up and she walks back. */
+  const SIDE=[15,22];   /* one real side-on step, played forwards in a loop; the frames face right, so we mirror them to walk left */
+  const img=i=>{ i=Math.max(0,Math.min(total-1,Math.round(i))); for(let d=0;d<total;d++){ if(i-d>=0&&ready(i-d)) return fr[i-d]; if(i+d<total&&ready(i+d)) return fr[i+d]; } return null; };
+  const stages=()=>[...document.querySelectorAll('.stage')];
+  /* stages that have their own real clip: load its sheets and set the canvas to the clip's size */
+  const SC=DATA.stageClips||{};
+  stages().forEach((s,k)=>{ const C=SC[s.dataset.sec]; if(!C) return; s.classList.add('clip'); if(C.cut) s.classList.add('cut'); const cv=s.querySelector('canvas'); cv.width=C.w; cv.height=C.ch||C.h;
+    C.sheets=Array.from({length:Math.ceil(C.n/C.per)},(_,i)=>{ const im=new Image(); im.src=C.prefix+String(i+1).padStart(2,'0')+'.webp'; return im; }); });
+  let act=new Map(), tPrev=performance.now();
+  function phoneStage(){ const now=performance.now(), dt=Math.min(100,now-tPrev); tPrev=now; const vh=innerHeight, vw=innerWidth;
+    let on=null, bestD=1e9;
+    stages().forEach((s,k)=>{ const r=s.getBoundingClientRect(), c=(r.top+r.bottom)/2/vh; s._c=c; s._k=k;
+      if(c>1.15||c<-.25) s._t0=null;   /* left the screen: next time it comes up, she plays again */
+      if(c<.93&&c>.05){ const d=Math.abs(c-.5); if(d<bestD){bestD=d;on=s;} } });   /* she is only on the stage while it is well in view */
+    stages().forEach(s=>{ if(s!==on) s.querySelector('canvas').style.opacity=0; });
+    soloPhone(!!on); if(!on) return;
+    const cv=on.querySelector('canvas'), g=cv.getContext('2d'), k0=on._k, c=on._c, w=cv.offsetWidth;
+    const CLIPMAP={about:0,work:1,gallery:2,print:2,reels:3,clients:4,journey:5,awards:7}, k=CLIPMAP[on.dataset.sec]??7;   /* the old frames each section uses until it has its own clip */
+    /* where the stage's middle is on the screen: 0.95 just coming up ... 0.05 about to leave */
+    const IN0=.92, IN1=.62, OUT0=.36, OUT1=.06;
+    const mid=(vw-w)/2, ltr=k0%2===1, from=ltr?-w-8:vw+8, to=ltr?vw+8:-w-8;   /* sections take turns: right to left, then left to right */
+    let x, a=null, b=null, mix=0, flipA=false, flipB=false;
+    const step=d=>SIDE[0]+Math.floor(Math.abs(d)/16)%(SIDE[1]-SIDE[0]);   /* one frame every 16px she moves: her feet keep up with the floor */
+    let A=act.get(k)||0;
+    const C=SC[on.dataset.sec];
+    if(C){ /* a real clip: once her stage reaches the middle of the screen it plays on its own, start to end */
+      if(on._t0==null && c<=.95) on._t0=now;   /* starts as soon as her stage is on screen, so it is never an empty band */
+      if(on._t0!=null && (now-on._t0)/1000 > C.n/C.fps+.9) on._t0=now;   /* she walked out: after a short beat the scene plays again, so the stage is never left empty */
+      const e=on._t0==null?-1:(now-on._t0)/1000, f=Math.max(0,Math.min(C.n-1,Math.floor(e*C.fps)));
+      cv.style.transform='none'; cv.style.opacity=1;   /* the clip is cropped so she starts and ends outside it: she walks in and out herself */
+      const im=C.sheets[Math.floor(f/C.per)]; const cy=C.cy||0, ch=C.ch||C.h; g.clearRect(0,0,C.w,ch);
+      if(im&&im.complete&&im.naturalWidth) g.drawImage(im,(f%C.per)*C.w,cy,C.w,ch,0,0,C.w,ch);
+      return; }
+    const TIMED=false;
+    if(TIMED){ if(on._t0==null && c<=.95) on._t0=now;
+      const e=on._t0==null?-1:(now-on._t0)/1000, WI=1.6, AC=3.4, WO=1.6, R0=.45;   /* seconds: walk in, action, walk out. R0: skip the ring-light part, start at the phone */
+      if(e<0){ x=from; a=img(step(0)); flipA=!ltr; }
+      else if(e<WI){ const p=e/WI; x=from+(mid-from)*p; a=img(step(x-from)); flipA=!ltr; }
+      else if(e<WI+AC){ x=mid; const q=(e-WI)/AC; A=R0+(1-R0)*q; b=img(clipF(k,A)); a=img(step(0)); flipA=!ltr; mix=Math.min(1,q/.06); }
+      else { const p=Math.min(1,(e-WI-AC)/WO); x=mid+(to-mid)*p; A=1; a=img(clipF(k,1)); b=img(step(x-mid)); flipB=!ltr; mix=Math.min(1,p/.15); } }
+    else if(c>=IN1){ const p=Math.max(0,Math.min(1,(IN0-c)/(IN0-IN1))); x=from+(mid-from)*p; a=img(step(from-x)); flipA=!ltr; A=0; }   /* walks in from the side */
+    else if(c>OUT0){ const sp=(IN1-c)/(IN1-OUT0); A=Math.min(1,Math.max(A+dt/4200, sp)); x=mid;   /* stops and does the action, about 4 seconds */
+      b=img(clipF(k,A)); a=img(step(0)); flipA=!ltr; mix=Math.min(1,A/.08); }
+    else { const p=Math.max(0,Math.min(1,(OUT0-c)/(OUT0-OUT1))); x=mid+(to-mid)*p; A=1;
+      a=img(clipF(k,1)); b=img(step(mid-x)); flipB=!ltr; mix=Math.min(1,p/.22); }   /* gets up and walks on, out the other side */
+    act.set(k,A);
+    cv.style.transform=`translateX(${x.toFixed(1)}px)`; cv.style.opacity=1;
+    g.clearRect(0,0,432,708);
+    const one=(im,al,fl)=>{ if(!im||al<=0) return; g.save(); g.globalAlpha=al; if(fl){ g.translate(432,0); g.scale(-1,1); } g.drawImage(im.s,im.x,0,432,708,0,0,432,708); g.restore(); };
+    one(a,b?1-mix:1,flipA); if(b) one(b,mix,flipB);
+  }
+  /* only one of her on screen: while she is on a stage, the photos of her step aside */
+  function soloPhone(walkerOn){ const solos=[...document.querySelectorAll('.mini.solo')].filter(m=>!m.closest('.walkway'));
+    let best=null, bv=0; if(!walkerOn) solos.forEach(m=>{ const r=m.getBoundingClientRect(), v=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)); if(v>bv){bv=v;best=m;} });
+    solos.forEach(m=>m.classList.toggle('away', m!==best)); }
   (function walkLoop(){
     PX = innerWidth>640 ? PXD : PXM;
     { const g=goal(); cf+=(g.f-cf)*.14; cx+=(g.x-cx)*.14; if(Math.abs(g.f-cf)<.04) cf=g.f;
       const mid=secs.find(x=>{const b=x.getBoundingClientRect(); return b.top<=innerHeight*.5&&b.bottom>innerHeight*.5;}); pt.style.opacity=(mid&&(mid.id==='toolkit'||mid.id==='contact'))?0:''; if(innerWidth>640) pt.style.bottom='';
       cs+=(g.s-cs)*.14; pt.style.left=cx.toFixed(2)+'vw'; pt.style.transform=`translateX(-50%) scale(${cs.toFixed(3)})`; draw(big,cf); }
-    if(innerWidth<=640){ let best=null, bv=0; document.querySelectorAll('.mini.solo').forEach(m=>{ const r=m.getBoundingClientRect(), v=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)); if(v>bv){bv=v;best=m;} });
-      if(best&&best.closest('.walkway')){ document.querySelectorAll('.walkway').forEach(w=>{ const r=w.getBoundingClientRect(); if(r.top<innerHeight*.9&&r.bottom>innerHeight*.15) best=w.querySelector('canvas'); }); }   /* she moves on to the next lane as soon as it comes up, and walks in */
-      document.querySelectorAll('.mini.solo').forEach(m=>m.classList.toggle('away', m!==best)); }   /* phone: only one of her on screen at a time */
-    if(innerWidth<=640){
-      document.querySelectorAll('.walkway').forEach((w,k)=>{ const cv=w.querySelector('canvas'), R=w.getBoundingClientRect(), h=cv.offsetHeight;
-        if(R.bottom<-50||R.top>innerHeight+50) return;
-        /* her lane is her own column beside the words. First she walks down it (real steps, legs moving with your scroll),
-           then at the bottom she does this section's action */
-        const p=Math.max(0,Math.min(1,(innerHeight*.9-R.top)/(R.height+innerHeight*.2)));
-        const WALKP=.6, travel=Math.max(0,R.height-h), wp=Math.min(1,p/WALKP);
-        const y=travel*(wp<.5?2*wp*wp:1-Math.pow(-2*wp+2,2)/2);
-        cv._y=cv._y==null?y:cv._y+(y-cv._y)*.3;
-        cv.style.transform=`translateY(${cv._y.toFixed(1)}px)`;
-        let g;
-        if(p<WALKP){ cv._d=(cv._d||0)+Math.abs(y-(cv._py==null?y:cv._py)); const n=Math.floor(cv._d/3)%88; g=511+(n<44?n:87-n); }   /* walk cycle: one frame every 3px she moves */
-        else g=clipF(k,(p-WALKP)/(1-WALKP));
-        cv._py=y; draw(cv,g); }); }
+    if(innerWidth<=640) phoneStage();
     requestAnimationFrame(walkLoop); })();
 }
 
@@ -820,6 +1183,7 @@ function journey(){
   else items.forEach((it,j)=>{ if(it.getBoundingClientRect().top<innerHeight*.5) i=j; });
   items.forEach((it,j)=>{ it.classList.toggle('on',j<=i); it.classList.toggle('now',j===i); });
   $('#timeline').style.setProperty('--fill',(J.length>1?i/(J.length-1)*100:100)+'%');
+  if(innerWidth>640){ const t=$('#timeline'); t.style.transform=`translateY(${Math.min(0,-(items[i].offsetTop)+innerHeight*.12)}px)`; }
   yTarget=+J[i].year; $('#yearCap').textContent=J[i].when;
 }
 var yShown=+DATA.journey[0].year, yTarget=yShown;
@@ -835,11 +1199,22 @@ const lb=$('#lb'), lbi=lb.querySelector('img'), lbv=lb.querySelector('video'); l
 function show(){ const it=set[at]; lb.classList.toggle('vid',!!it.video); if(it.video){ lbv.src=VID(it.video); lbv.muted=false; lbv.play().catch(()=>{}); } else { lbv.pause(); lbi.src=IM(it.img); } $('#lbCap').textContent=`${set[at].label} · ${at+1} / ${set.length}`; }
 function open(list,i){ set=list; at=i; show(); lb.classList.add('on'); }
 const close=()=>{ lb.classList.remove('on'); lbv.pause(); }, step=k=>{ at=(at+k+set.length)%set.length; show(); };
+/* links: open them even when the page sits inside a frame that blocks new tabs; phone and email are also copied */
+const toast=t=>{ let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;background:#2a1b2e;color:#fff;font-size:13px;padding:10px 16px;border-radius:16px;max-width:86vw;text-align:center;line-height:1.35;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);transition:opacity .3s;pointer-events:none'; document.body.appendChild(el); } el.textContent=t; el.style.opacity=1; clearTimeout(el._t); el._t=setTimeout(()=>el.style.opacity=0,2200); };
+document.addEventListener('click', e => { const a=e.target.closest('a[href]'); if(!a) return; const h=a.getAttribute('href'); if(!h||h[0]==='#') return;
+  if(/^(tel|mailto):/.test(h)){ const v=h.replace(/^(tel|mailto):/,''); try{ navigator.clipboard.writeText(v); toast((h.startsWith('tel')?'Phone number':'Email')+' copied: '+v); }catch(_){} return; }
+  if(a.target==='_blank'){ e.preventDefault(); e.stopImmediatePropagation(); const url=a.href; let w=null; try{ w=window.open(url,'_blank'); if(w) w.opener=null; }catch(_){}
+    if(!w){ try{ navigator.clipboard.writeText(url); }catch(_){} toast('This preview cannot open new tabs. The link was copied: '+url.replace(/^https?:\/\//,'')); } } }, true);
 document.addEventListener('click', e => {
+  const ce=e.target.closest('[data-cert]'); if(ce){ const L=DATA.certificates.filter(c=>c.img).map(c=>({img:c.img,label:c.t})); open(L, L.findIndex(x=>x.img===DATA.certificates[+ce.dataset.cert].img)); return; }
+  const api=e.target.closest('[data-ap]'); if(api){ const a=DATA.accounts.find(x=>x.name===api.dataset.ap), L=[...(a.posts||[]),...(a.carousel||[])].map(n=>({img:n,label:a.name})); open(L, L.findIndex(x=>x.img===api.dataset.n)); return; }
+  const pgi=e.target.closest('[data-pg]'); if(pgi){ const p=DATA.projects[+pgi.dataset.pg], L=p.groups.flatMap(g=>g.i.map(n=>({img:n,label:p.name+' · '+g.t}))); open(L, L.findIndex(x=>x.img===pgi.dataset.n)); return; }
   const o=e.target.closest('[data-open]'); if(o){ const p=DATA.projects[+o.dataset.open]; open(p.all.map(n=>({img:n,label:p.name})),0); return; }
-  const ph=e.target.closest('.phone'); if(ph){ const i=+ph.dataset.r; if(i!==ri){ ri=i; reel(); } else if(R[i].url) window.open(R[i].url,'_blank'); else { const V=R.filter(r=>r.video); open(V.map(r=>({video:r.video,label:r.title})),V.indexOf(R[i])); } return; }
+  const ph=e.target.closest('.phone[data-r]'); if(ph){ const i=+ph.dataset.r; if(i!==ri){ ri=i; reel(); } else if(R[i].url) window.open(R[i].url,'_blank'); else { const V=R.filter(r=>r.video); open(V.map(r=>({video:r.video,label:r.title})),V.indexOf(R[i])); } return; }
+  const pr=e.target.closest('[data-pr]'); if(pr){ open(PRL,+pr.dataset.pr); return; }
   const aw=e.target.closest('[data-aw]'); if(aw){ open(AW,+aw.dataset.aw); return; }
-  const f=e.target.closest('#cf figure'); if(f){ const i=+f.dataset.i; if(i!==cfi){ cfi=i; cf(); cfAuto(); } else open(G,i); }
+  const f=e.target.closest('#pwall figure'); if(f){ open(G,+f.dataset.i); return; }
+  const cr=e.target.closest('[data-car]'); if(cr){ const c=DATA.carousels[+cr.dataset.car]; open(c.imgs.map(n=>({img:n,label:c.label})),+cr.dataset.j); return; }
 });
 lb.querySelector('.x').onclick=close; lb.querySelector('.pv').onclick=()=>step(-1); lb.querySelector('.nx').onclick=()=>step(1);
 lb.addEventListener('click', e => { if(e.target===lb) close(); });
