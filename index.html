@@ -618,7 +618,7 @@ video.mini{mix-blend-mode:multiply}
   <div class="tag" id="ldName">Portfolio</div><div class="count"><span id="ldCount">0</span><small>%</small></div><div class="sub">Loading my work</div>
 </div></div>
 <div class="cursor" id="cursor"><div class="ring"></div></div>
-<div class="lb" id="lb"><img alt=""><video controls playsinline></video><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><div class="cap" id="lbCap"></div></div>
+<div class="lb" id="lb"><img loading="lazy" decoding="async" alt=""><video controls playsinline></video><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><div class="cap" id="lbCap"></div></div>
 
 <header>
   <a href="#hero" class="logo" id="logo">NADA<i></i></a>
@@ -647,7 +647,7 @@ video.mini{mix-blend-mode:multiply}
       <div class="hi reveal">Hi, I'm <b id="fullName"></b> —</div>
       <h1 class="display reveal" id="roleTitle"></h1>
       <p class="reveal" id="intro"></p>
-      <img class="rme" id="rme" alt="">
+      <img loading="lazy" decoding="async" class="rme" id="rme" alt="">
       <div class="btns reveal">
         <a href="#work" class="btn primary">See my work ↘</a>
         <a href="#" class="btn" id="resumeBtn" target="_blank">Download my CV</a>
@@ -920,7 +920,8 @@ const drift=(W,axis)=>{ const rows=[...W.children[0].classList.contains('pplane'
     const need=(axis==='x'?W.clientWidth:W.clientHeight*1.6)+o.half; let len=off(c[c.length-1])-off(c[0]);
     while(o.half>0&&len<need){ for(let k=0;k<o.n;k++) o.r.appendChild(c[k].cloneNode(true)); len+=o.half; } });
   const put=o=>{ if(!o.half) return; o.p=((o.p%o.half)-o.half)%o.half; o.r.style.transform=axis==='x'?`translateX(${o.p}px)`:`translateY(${o.p}px)`; };
-  new IntersectionObserver(e=>{ on=e[0].isIntersecting; if(on) meas(); }).observe(W); addEventListener('resize',meas);
+  new IntersectionObserver(e=>{ on=e[0].isIntersecting; if(on) meas(); }).observe(W);
+  new IntersectionObserver((e,o)=>{ if(!e[0].isIntersecting) return; meas(); W.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager'); o.disconnect(); },{rootMargin:'100% 0px'}).observe(W);   /* the walls move pictures into view without scrolling, so load them all once the wall is near */ addEventListener('resize',meas);
   (function tick(t){ const dt=Math.min(50,t-(last||t))/1000; last=t; requestAnimationFrame(tick); if(!on||drag) return;
     st.forEach(o=>{ if(!hov) o.p+=o.dir*o.half/o.dur*dt; o.p+=fling*dt; put(o); }); fling*=Math.pow(.05,dt); if(Math.abs(fling)<4) fling=0; })(0);
   W.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hov=true; });
@@ -936,7 +937,7 @@ const drift=(W,axis)=>{ const rows=[...W.children[0].classList.contains('pplane'
   W.addEventListener('wheel',e=>{ const h=axis==='x'?(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0)):0; if(!h) return; e.preventDefault(); st.forEach(o=>{ o.p-=h*1.2; put(o); }); },{passive:false});
   W.addEventListener('click',e=>{ if(moved>8){ e.stopPropagation(); e.preventDefault(); } },true);
   W.addEventListener('dragstart',e=>e.preventDefault()); };
-const MINI = DATA.photoVideo ? `<video class="mini" src="${VID(DATA.photoVideo)}" autoplay muted loop playsinline></video>` : `<img class="mini realc solo" src="${IM(DATA.photo)}" alt="${esc(DATA.fullName)}">`;
+const MINI = DATA.photoVideo ? `<video class="mini" src="${VID(DATA.photoVideo)}" autoplay muted loop playsinline></video>` : `<img class="mini realc solo" fetchpriority="high" src="${IM(DATA.photo)}" alt="${esc(DATA.fullName)}">`;
 
 $('#logo').innerHTML = esc(DATA.shortName) + '<i></i>';
 $('#heroGiant').textContent = DATA.shortName;
@@ -964,10 +965,10 @@ $('#projects').innerHTML = DATA.projects.map((p,i) => `
       <div class="p-actions"><button data-open="${i}">View all ${p.all.length} designs</button>${p.link?`<a href="${esc(p.link)}" target="_blank">Project link ↗</a>`:''}</div>
     </div>
     <div class="fan reveal" data-open="${i}">
-      ${p.cover.map(n=>`<img src="${IM(n)}" alt="${esc(p.name)} design">`).join('')}
+      ${p.cover.map(n=>`<img loading="lazy" decoding="async" src="${IM(n)}" alt="${esc(p.name)} design">`).join('')}
       <span class="more">+${p.all.length - p.cover.length} more</span>
     </div>
-    ${p.groups?`<div class="pgroups reveal">${p.groups.map(g=>`<div class="pg"><h5>${esc(g.t)}</h5><div class="pgrow">${g.i.map(n=>`<img src="${IM(n)}" alt="${esc(p.name)} · ${esc(g.t)}" loading="lazy" data-pg="${i}" data-n="${n}">`).join('')}</div></div>`).join('')}</div>`:''}
+    ${p.groups?`<div class="pgroups reveal">${p.groups.map(g=>`<div class="pg"><h5>${esc(g.t)}</h5><div class="pgrow">${g.i.map(n=>`<img loading="lazy" decoding="async" src="${IM(n)}" alt="${esc(p.name)} · ${esc(g.t)}" data-pg="${i}" data-n="${n}">`).join('')}</div></div>`).join('')}</div>`:''}
   </article>`).join('');
 
 /* coverflow of social & print designs */
@@ -976,16 +977,16 @@ const PR = DATA.print||[];
 const PRL = PR.flatMap(p=>p.back?[{img:p.img,label:p.label+' (front)'},{img:p.back,label:p.label+' (back)'}]:[{img:p.img,label:p.label}]);
 const prObj=p=>{ const u=`url('${IM(p.img)}')`;
   if(p.kind==='trifold') return `<div class="tri" style="--img:${u}"><i></i><i></i><i></i></div>`;
-  if(p.kind==='rollup') return `<div class="roll" style="--ar:${p.ar}"><img src="${IM(p.img)}" alt="" loading="lazy"><span class="pole"></span><span class="base"></span></div>`;
-  if(p.kind==='pair') return `<div class="pair"><img class="bk" src="${IM(p.back)}" alt="" loading="lazy"><img class="fr" src="${IM(p.img)}" alt="" loading="lazy"></div>`;
-  return `<div class="card" style="--ar:${p.ar||.707}"><img src="${IM(p.img)}" alt="" loading="lazy"></div>`; };
+  if(p.kind==='rollup') return `<div class="roll" style="--ar:${p.ar}"><img loading="lazy" decoding="async" src="${IM(p.img)}" alt=""><span class="pole"></span><span class="base"></span></div>`;
+  if(p.kind==='pair') return `<div class="pair"><img loading="lazy" decoding="async" class="bk" src="${IM(p.back)}" alt=""><img loading="lazy" decoding="async" class="fr" src="${IM(p.img)}" alt=""></div>`;
+  return `<div class="card" style="--ar:${p.ar||.707}"><img loading="lazy" decoding="async" src="${IM(p.img)}" alt=""></div>`; };
 /* print: a 3D ring of the real pieces, turning slowly. Drag or swipe to spin it, tap a piece to see it full size */
 { const kinds={trifold:'Brochure',pair:'Flyer',flyer:'Flyer',rollup:'Roll-up',idcard:'ID holder'}, cnt={};
   PR.forEach(p=>{ const k=kinds[p.kind]||'Print'; cnt[k]=(cnt[k]||0)+1; });
   $('#pkinds').innerHTML = `<b>${PR.length}</b><span>printed pieces</span>` + Object.entries(cnt).map(([k,n])=>`<i>${n} ${k}${n>1?'s':''}</i>`).join('');
   const items=PR.filter(p=>p.kind!=='idcard'); const n=items.length;
-  $('#print-grid').innerHTML = `<div class="ring3"><div class="ring" id="ring" style="--n:${n}">${items.map((it,i)=>`<figure class="rp${it.back?' two':''}" data-pr="${PRL.findIndex(q=>q.img===it.img)}" style="--i:${i}">${it.back?`<div class="flip" style="animation-delay:${i*.7}s"><img class="fa" src="${IM(it.img)}" alt="${esc(it.label)} front"><img class="fb" src="${IM(it.back)}" alt="${esc(it.label)} back"></div><span class="fbadge">front &amp; back</span>`:`<img src="${IM(it.img)}" alt="${esc(it.label)}">`}<figcaption>${esc(it.label)}</figcaption></figure>`).join('')}</div><div class="rfloor"></div></div><p class="rhint">Drag to spin · tap a piece to open it</p>
-  ${(()=>{ const c=PR.find(p=>p.kind==='idcard'&&p.back); if(!c) return ''; return `<div class="lany reveal"><div class="lstrap"></div><div class="lclip"></div><div class="lcard" data-pr="${PRL.findIndex(q=>q.img===c.img)}"><div class="lin"><img class="fa" src="${IM(c.img)}" alt="ID card front"><img class="fb" src="${IM(c.back)}" alt="ID card back"></div></div><div class="ltext"><b>ID card holder</b><span>Wanas · front &amp; back. Tap to flip it.</span></div></div>`; })()}`;
+  $('#print-grid').innerHTML = `<div class="ring3"><div class="ring" id="ring" style="--n:${n}">${items.map((it,i)=>`<figure class="rp${it.back?' two':''}" data-pr="${PRL.findIndex(q=>q.img===it.img)}" style="--i:${i}">${it.back?`<div class="flip" style="animation-delay:${i*.7}s"><img loading="lazy" decoding="async" class="fa" src="${IM(it.img)}" alt="${esc(it.label)} front"><img loading="lazy" decoding="async" class="fb" src="${IM(it.back)}" alt="${esc(it.label)} back"></div><span class="fbadge">front &amp; back</span>`:`<img loading="lazy" decoding="async" src="${IM(it.img)}" alt="${esc(it.label)}">`}<figcaption>${esc(it.label)}</figcaption></figure>`).join('')}</div><div class="rfloor"></div></div><p class="rhint">Drag to spin · tap a piece to open it</p>
+  ${(()=>{ const c=PR.find(p=>p.kind==='idcard'&&p.back); if(!c) return ''; return `<div class="lany reveal"><div class="lstrap"></div><div class="lclip"></div><div class="lcard" data-pr="${PRL.findIndex(q=>q.img===c.img)}"><div class="lin"><img loading="lazy" decoding="async" class="fa" src="${IM(c.img)}" alt="ID card front"><img loading="lazy" decoding="async" class="fb" src="${IM(c.back)}" alt="ID card back"></div></div><div class="ltext"><b>ID card holder</b><span>Wanas · front &amp; back. Tap to flip it.</span></div></div>`; })()}`;
   const ring=$('#ring'), rps=[...ring.children]; let ang=0, vel=-.12, drag=null, last=0, moved=0;
   const lay=()=>{ const w=rps[0].offsetWidth, R=Math.round((w+40)/(2*Math.tan(Math.PI/n))); ring.style.setProperty('--R',R+'px'); };
   lay(); addEventListener('resize',lay);
@@ -1003,33 +1004,33 @@ const G = DATA.gallery;
 /* posts: a tilted 3D wall, three columns sliding up and down forever (each post in one column only) */
 $('#pN').textContent = G.length+'+';
 { const cols=[[],[],[]]; G.forEach((g,i)=>cols[i%3].push(i));
-  $('#pwall').innerHTML = `<div class="pplane">${cols.map((c,n)=>{ const one=c.map(i=>`<figure data-i="${i}"><img src="${IM(G[i].img)}" alt="${esc(G[i].label)}"></figure>`).join(''); return `<div class="pcol${n%2?' dn':''}" style="--d:${[34,40,37][n]}s">${one+one}</div>`; }).join('')}</div>`;
+  $('#pwall').innerHTML = `<div class="pplane">${cols.map((c,n)=>{ const one=c.map(i=>`<figure data-i="${i}"><img loading="lazy" decoding="async" src="${IM(G[i].img)}" alt="${esc(G[i].label)}"></figure>`).join(''); return `<div class="pcol${n%2?' dn':''}" style="--d:${[34,40,37][n]}s">${one+one}</div>`; }).join('')}</div>`;
   drift($('#pwall'),'y'); }
 /* carousels: the slides side by side, so the panorama reads as one */
 $('#cars').innerHTML = (DATA.carousels||[]).map((c,k)=>`<div class="car reveal"><h5>${esc(c.label)} · ${c.imgs.length} slides that join into one picture</h5>
-  <div class="pano" style="--n:${c.imgs.length}">${c.imgs.map((n,j)=>`<img src="${IM(n)}" alt="${esc(c.label)} slide ${j+1}" data-car="${k}" data-j="${j}">`).join('')}<span class="pframe"></span></div>
+  <div class="pano" style="--n:${c.imgs.length}">${c.imgs.map((n,j)=>`<img loading="lazy" decoding="async" src="${IM(n)}" alt="${esc(c.label)} slide ${j+1}" data-car="${k}" data-j="${j}">`).join('')}<span class="pframe"></span></div>
   <div class="pnums">${c.imgs.map((n,j)=>`<i>${j+1}</i>`).join('')}</div>
-  <div class="pphone"><div class="pscreen"><div class="pslide" style="--n:${c.imgs.length}">${c.imgs.map(n=>`<img src="${IM(n)}" alt="">`).join('')}</div></div><span class="pdots">${c.imgs.map(()=>'<i></i>').join('')}</span><small>as people swipe it on Instagram</small></div></div>`).join('');
+  <div class="pphone"><div class="pscreen"><div class="pslide" style="--n:${c.imgs.length}">${c.imgs.map(n=>`<img loading="lazy" decoding="async" src="${IM(n)}" alt="">`).join('')}</div></div><span class="pdots">${c.imgs.map(()=>'<i></i>').join('')}</span><small>as people swipe it on Instagram</small></div></div>`).join('');
 document.querySelectorAll('.car').forEach(car=>{ const n=car.querySelectorAll('.pano img').length; let j=0; const fr=car.querySelector('.pframe'), sl=car.querySelector('.pslide'), ds=[...car.querySelectorAll('.pdots i')], ns=[...car.querySelectorAll('.pnums i')];
   const go=()=>{ fr.style.transform=`translateX(${j*100}%)`; sl.style.transform=`translateX(${-j*100}%)`; ds.forEach((d,k)=>d.classList.toggle('on',k===j)); ns.forEach((d,k)=>d.classList.toggle('on',k===j)); };
   go(); setInterval(()=>{ j=(j+1)%n; go(); },1700); });
 
 $('#accts').innerHTML = DATA.accounts.map(a => { const ini = a.name.replace(/^Dr\.\s*/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  const AV = a.logo ? `<span class="av lg"><img src="${IM(a.logo)}" alt="${esc(a.name)} logo"></span>` : `<span class="av">${esc(ini)}</span>`;
-  const SH = a.posts ? `<div class="aposts"><h5>Posts</h5><div class="pgrow">${a.posts.map(n=>`<img src="${IM(n)}" alt="${esc(a.name)} post" loading="lazy" data-ap="${esc(a.name)}" data-n="${n}">`).join('')}</div>${a.carousel?`<h5>Carousel · swipe</h5><div class="pgrow car">${a.carousel.map(n=>`<img src="${IM(n)}" alt="${esc(a.name)} carousel" loading="lazy" data-ap="${esc(a.name)}" data-n="${n}">`).join('')}</div>`:''}</div>` : '';
+  const AV = a.logo ? `<span class="av lg"><img loading="lazy" decoding="async" src="${IM(a.logo)}" alt="${esc(a.name)} logo"></span>` : `<span class="av">${esc(ini)}</span>`;
+  const SH = a.posts ? `<div class="aposts"><h5>Posts</h5><div class="pgrow">${a.posts.map(n=>`<img loading="lazy" decoding="async" src="${IM(n)}" alt="${esc(a.name)} post" data-ap="${esc(a.name)}" data-n="${n}">`).join('')}</div>${a.carousel?`<h5>Carousel · swipe</h5><div class="pgrow car">${a.carousel.map(n=>`<img loading="lazy" decoding="async" src="${IM(n)}" alt="${esc(a.name)} carousel" data-ap="${esc(a.name)}" data-n="${n}">`).join('')}</div>`:''}</div>` : '';
   if(a.links) return `<div class="acct reveal wide">${AV}<div><b>${esc(a.name)}</b><small>${esc(a.platform)}</small><div class="lk">${a.links.map(l=>`<a href="${esc(l.u)}" target="_blank">${esc(l.n)}</a>`).join('')}</div>${SH}</div></div>`;
   const inner = `${AV}<div><b>${esc(a.name)}</b><small>${esc(a.platform)}</small></div>${a.url?'<span class="go">↗</span>':''}`;
   return a.url ? `<a class="acct reveal" href="${esc(a.url)}" target="_blank">${inner}</a>` : `<div class="acct reveal">${inner}</div>`; }).join('');
 $('#timeline').innerHTML = DATA.journey.map(j => `<div class="item" data-year="${esc(j.year)}"><div class="when">${esc(j.when)}</div><h4>${esc(j.title)}</h4><p>${esc(j.place)}</p></div>`).join('');
 $('#year').textContent = DATA.journey[0]?.year || '';
 $('#journey').style.height = `calc(100vh + ${(DATA.journey.length-1)*30}vh)`;
-$('#tools').innerHTML = DATA.tools.map(t => `<img src="${IM(t)}" alt="tool">`).join('');
+$('#tools').innerHTML = DATA.tools.map(t => `<img loading="lazy" decoding="async" src="${IM(t)}" alt="tool">`).join('');
 const mq = DATA.skills.map(s=>`<span>${esc(s)}</span>`).join('');
 $('#marquee').innerHTML = mq + mq;
 $('#orbit').innerHTML = DATA.skills.map(s=>`<span>${esc(s)}</span>`).join('');
 const AW=[], AWi=[]; DATA.awards.forEach(a=>{ AWi.push(AW.length); [a.img,...(a.pair||[]),...(a.more||[])].forEach(n=>AW.push({img:n,label:a.t})); });
-$('#wall').innerHTML = DATA.awards.map((a,i)=>{ const yr=(a.s.match(/20\d\d/)||[''])[0], prev=i?(DATA.awards[i-1].s.match(/20\d\d/)||[''])[0]:''; return (yr&&yr!==prev?`<div class="wyear">${yr}</div>`:'')+`<div class="pol reveal${a.pair?' wide':''}" data-aw="${AWi[i]}">${a.pair ? `<div class="duo">${[a.img,...a.pair].map((n,k)=>`<img src="${IM(n)}" alt="${esc(a.t)}" loading="lazy" style="flex:${a.ratio[k]}">`).join('')}</div>` : `<img src="${IM(a.img)}" alt="${esc(a.t)}" loading="lazy">`}${a.tv?'<span class="tv">📺 On TV</span>':''}${a.more?`<span class="more">+${a.more.length}</span>`:''}<b>${esc(a.t)}</b><small>${esc(a.s)}</small><span class="n">${String(i+1).padStart(2,'0')}</span></div>`; }).join('');
-$('#certs').innerHTML = DATA.certificates.map((c,i) => c.img ? `<figure class="certi reveal" style="--r:${[-2,1.5,-1][i%3]}deg" data-cert="${i}"><img src="${IM(c.img)}" alt="${esc(c.t)}"><span class="seal">★</span><figcaption><b>${esc(c.t)}</b><small>${esc(c.s)}</small></figcaption></figure>` : `<div class="certp reveal" style="--r:${[-4,2,-2][i%3]}deg"><span class="seal">★</span><small class="ct">Certificate</small><b>${esc(c.t)}</b><small>${esc(c.s)}</small></div>`).join('');
+$('#wall').innerHTML = DATA.awards.map((a,i)=>{ const yr=(a.s.match(/20\d\d/)||[''])[0], prev=i?(DATA.awards[i-1].s.match(/20\d\d/)||[''])[0]:''; return (yr&&yr!==prev?`<div class="wyear">${yr}</div>`:'')+`<div class="pol reveal${a.pair?' wide':''}" data-aw="${AWi[i]}">${a.pair ? `<div class="duo">${[a.img,...a.pair].map((n,k)=>`<img loading="lazy" decoding="async" src="${IM(n)}" alt="${esc(a.t)}" style="flex:${a.ratio[k]}">`).join('')}</div>` : `<img loading="lazy" decoding="async" src="${IM(a.img)}" alt="${esc(a.t)}">`}${a.tv?'<span class="tv">📺 On TV</span>':''}${a.more?`<span class="more">+${a.more.length}</span>`:''}<b>${esc(a.t)}</b><small>${esc(a.s)}</small><span class="n">${String(i+1).padStart(2,'0')}</span></div>`; }).join('');
+$('#certs').innerHTML = DATA.certificates.map((c,i) => c.img ? `<figure class="certi reveal" style="--r:${[-2,1.5,-1][i%3]}deg" data-cert="${i}"><img loading="lazy" decoding="async" src="${IM(c.img)}" alt="${esc(c.t)}"><span class="seal">★</span><figcaption><b>${esc(c.t)}</b><small>${esc(c.s)}</small></figcaption></figure>` : `<div class="certp reveal" style="--r:${[-4,2,-2][i%3]}deg"><span class="seal">★</span><small class="ct">Certificate</small><b>${esc(c.t)}</b><small>${esc(c.s)}</small></div>`).join('');
 const [u, d] = DATA.email.split('@');
 $('#mail').href = 'mailto:' + DATA.email;
 $('#mail').innerHTML = `${esc(u)}<span>@${esc(d||'')}</span>`;
@@ -1037,7 +1038,7 @@ $('#socials').innerHTML = DATA.socials.map(s=>`<a href="${esc(s.url)}"${/^(tel|m
 $('#copy').textContent = `© ${new Date().getFullYear()} ${DATA.fullName}`;
 $('#portrait').innerHTML = `<div class="tilt"><div class="body">
   <div class="real">${DATA.photoVideo ? `<video src="${VID(DATA.photoVideo)}" poster="${IM(DATA.photo)}" autoplay muted loop playsinline></video>` : `<img src="${IM(DATA.photo)}" alt="${esc(DATA.fullName)}">`}</div>
-  ${DATA.walk ? `<div class="toon"><canvas class="walkc" width="432" height="708"></canvas></div><span class="poof"></span>` : DATA.toon ? `<div class="toon">${Array.from({length:DATA.toon.count},(_,k)=>`<img class="${k===(DATA.toon.count>>1)?'on':''}" src="${IM(DATA.toon.prefix+String(k).padStart(2,'0'))}" alt="">`).join('')}</div><span class="poof"></span>` : ''}
+  ${DATA.walk ? `<div class="toon"><canvas class="walkc" width="432" height="708"></canvas></div><span class="poof"></span>` : DATA.toon ? `<div class="toon">${Array.from({length:DATA.toon.count},(_,k)=>`<img loading="lazy" decoding="async" class="${k===(DATA.toon.count>>1)?'on':''}" src="${IM(DATA.toon.prefix+String(k).padStart(2,'0'))}" alt="">`).join('')}</div><span class="poof"></span>` : ''}
 </div></div>`;
 /* reels */
 const R = DATA.reels; let ri = 0;
@@ -1045,7 +1046,7 @@ if (!R.length) { $('#reels').remove(); document.querySelector('nav a[data-s="ree
 else {
   /* videos as a moving wall: three rows sliding in turns, each row repeats so it never ends */
   $('#vN').textContent=R.length+'+';
-  const tile=(r,i)=>`<button class="vc${r.wide?' wide':''}" data-v="${i}" aria-label="${esc(r.title)}"><img src="${IM(r.poster)}" alt="" loading="lazy"><i>${r.url?'↗':'▶'}</i><span>${esc(r.title)}</span></button>`;
+  const tile=(r,i)=>`<button class="vc${r.wide?' wide':''}" data-v="${i}" aria-label="${esc(r.title)}"><img loading="lazy" decoding="async" src="${IM(r.poster)}" alt=""><i>${r.url?'↗':'▶'}</i><span>${esc(r.title)}</span></button>`;
   const more=`<div class="vc more" aria-hidden="true">+ many<br>more</div>`;
   /* split the videos over three rows so no video is in two rows at once */
   const wide=R.map((r,i)=>r.wide?i:-1).filter(i=>i>=0), tall=R.map((r,i)=>r.wide?-1:i).filter(i=>i>=0), rows=[[],[],[]];
@@ -1060,7 +1061,7 @@ else {
 /* number the sections in order */
 document.querySelectorAll('section .label b').forEach((b,i)=>b.textContent=`(${String(i+1).padStart(2,'0')})`);
 /* phone: Nada inside every section */
-const TMINI = DATA.walk ? `<canvas class="mini tm walkc solo" width="432" height="708" aria-label="${esc(DATA.fullName)} cartoon"></canvas>` : DATA.toon ? `<img class="mini tm" src="${IM(DATA.toon.prefix+String(DATA.toon.count>>1).padStart(2,'0'))}" alt="${esc(DATA.fullName)} cartoon">` : MINI;
+const TMINI = DATA.walk ? `<canvas class="mini tm walkc solo" width="432" height="708" aria-label="${esc(DATA.fullName)} cartoon"></canvas>` : DATA.toon ? `<img loading="lazy" decoding="async" class="mini tm" src="${IM(DATA.toon.prefix+String(DATA.toon.count>>1).padStart(2,'0'))}" alt="${esc(DATA.fullName)} cartoon">` : MINI;
 $('#hero .L').insertAdjacentHTML('afterbegin', MINI);
 const WALK = DATA.walk ? `<div class="walkway">${TMINI}</div>` : TMINI;   /* phone: she walks down the page with you */
 ['#about .R','.work-intro','#gallery .R','#print .L','#reels .L','#clients .L','#journey .R','#awards .R'].forEach(s => { const el=$(s); if(!el) return;
@@ -1069,8 +1070,8 @@ const WALK = DATA.walk ? `<div class="walkway">${TMINI}</div>` : TMINI;   /* pho
   const first=el.querySelector(':scope > .label')||el.firstElementChild; el.insertBefore(sp,first);
   let n=first; while(n && (n.matches('.label,h2,p,.work-intro *'))){ const nx=n.nextElementSibling; st.appendChild(n); n=nx; if(n && !n.matches('p')) { if(st.querySelector('h2')) break; } }
   sp.appendChild(st); sp.insertAdjacentHTML('beforeend', WALK); sp.insertAdjacentHTML('afterend',`<div class="stage" data-sec="${el.closest('section').id}" aria-hidden="true"><canvas width="432" height="708"></canvas></div>`); sp.insertAdjacentHTML('beforebegin','<div class="lane-band" aria-hidden="true"></div>'); });
-$('#orbit').insertAdjacentHTML('beforebegin', `<img class="mini solo meorb" src="${IM('me-orbit')}" alt="${esc(DATA.fullName)} cartoon">`);   /* the skills orbit around her */
-$('#contact .bottom').insertAdjacentHTML('beforebegin', `<img class="mini solo mereal" src="${IM('me-contact')}" alt="${esc(DATA.fullName)}">`);   /* a real photo to say hi */
+$('#orbit').insertAdjacentHTML('beforebegin', `<img loading="lazy" decoding="async" class="mini solo meorb" src="${IM('me-orbit')}" alt="${esc(DATA.fullName)} cartoon">`);   /* the skills orbit around her */
+$('#contact .bottom').insertAdjacentHTML('beforebegin', `<img loading="lazy" decoding="async" class="mini solo mereal" src="${IM('me-contact')}" alt="${esc(DATA.fullName)}">`);   /* a real photo to say hi */
 
 function fitGiant(){ const g=$('#heroGiant'); g.style.fontSize=''; if(innerWidth<=640) return; let fs=parseFloat(getComputedStyle(g).fontSize); while(g.scrollWidth>innerWidth*.56&&fs>40){fs-=4;g.style.fontSize=fs+'px';} }
 document.fonts?.ready.then(fitGiant); addEventListener('resize', fitGiant); fitGiant();
@@ -1133,8 +1134,12 @@ if(DATA.walk){ document.body.classList.add('walk');
   const PER=W.per||10, sheets=Array.from({length:Math.ceil(total/PER)},()=>new Image()), order=[];
   const fr=Array.from({length:total},(_,i)=>({s:sheets[Math.floor(i/PER)], x:(i%PER)*432}));   /* each frame = its sheet + where it sits on it */
   [3,1].forEach(st=>{ for(let i=0;i<sheets.length;i+=st) if(!order.includes(i)) order.push(i); });
-  let q=0; const next=()=>{ if(q>=order.length) return; const i=order[q++], im=sheets[i]; im.onload=im.onerror=next; im.src=W.prefix+String(i+1).padStart(2,'0')+'.webp'; };
-  if(innerWidth>640) for(let k=0;k<4;k++) next();   /* desktop only: on the phone every section has its own clip, so these frames are not needed */
+  /* desktop: load the frames of the section she is in (and the next one) first, the rest only after the page has settled */
+  const pend=[], asked=new Set(); let busy=0;
+  const pump=()=>{ while(busy<3&&pend.length){ const i=pend.shift(); if(sheets[i].src) continue; busy++; const im=sheets[i]; im.onload=im.onerror=()=>{ busy--; pump(); }; im.src=W.prefix+String(i+1).padStart(2,'0')+'.webp'; } };
+  const want=(k,front)=>{ if(innerWidth<=640||k<0||k>=W.clips.length||asked.has(k)) return; asked.add(k); const a=Math.floor(starts[k]/PER), b=Math.floor((starts[k]+W.clips[k]-1)/PER), L=[];
+    for(let i=a;i<=b;i+=3) L.push(i); for(let i=a;i<=b;i++) if(!L.includes(i)) L.push(i); front?pend.unshift(...L):pend.push(...L); pump(); };
+  want(0,true); addEventListener('load',()=>setTimeout(()=>{ for(let k=0;k<W.clips.length;k++) want(k); },4000));   /* desktop only: on the phone every section has its own clip, so these frames are not needed */
   const ready=i=>fr[i].s.complete&&fr[i].s.naturalWidth>0;
   const PXD={hero:74,about:25,work:79,gallery:22,print:79,reels:81,clients:79,journey:22,toolkit:70,awards:22,contact:77};
   const PXM={hero:80,about:80,work:20,gallery:80,print:20,reels:20,clients:80,journey:20,toolkit:50,awards:80,contact:50};   /* phone: she crosses to the empty side of each section */
@@ -1158,6 +1163,7 @@ if(DATA.walk){ document.body.classList.add('walk');
     const a=PX[s.id]??74, b=n?(PX[n.id]??a):a;
     const DI={hero:0,about:1,work:2,gallery:3,print:3,reels:4,clients:5,journey:6,toolkit:7,awards:8,contact:9}, di=DI[s.id]??i;   /* print sits between designs and reels: she holds her pose there */
     const sc=k=>k>W.clips.length?.7:1, sa=sc(di), sb=n?sc(DI[n.id]??i+1):sa;   /* sections without their own clip yet: smaller, so she never covers the work */
+    if(!asked.has(di)||!asked.has(di+1)){ want(di+1,true); want(di,true); }
     return {f:s.id==='print'?clipF(3,1):clipF(di,t), x:a+(b-a)*ease(t), s:sa+(sb-sa)*ease(t)}; }
   /* phone: one of her at a time, on the stage under the title. Scrolling brings her in from the right (real side-on steps,
      facing the way she walks), she stops in the middle and does the section's action (it plays on its own, and catches up
@@ -1168,10 +1174,10 @@ if(DATA.walk){ document.body.classList.add('walk');
   /* stages that have their own real clip: load its sheets and set the canvas to the clip's size */
   const SC=DATA.stageClips||{};
   stages().forEach((s,k)=>{ const C=SC[s.dataset.sec]; if(!C) return; s.classList.add('clip'); if(C.cut) s.classList.add('cut'); const cv=s.querySelector('canvas'); cv.width=C.w; cv.height=C.ch||C.h;
-    C.sheets=Array.from({length:Math.ceil(C.n/C.per)},()=>new Image()); C.load=()=>{ if(C.loading) return; C.loading=true; C.sheets.forEach((im,i)=>im.src=C.prefix+String(i+1).padStart(2,'0')+'.webp'); };
+    C.sheets=Array.from({length:Math.ceil(C.n/C.per)},()=>new Image()); C.load=()=>{ if(C.loading) return; C.loading=true; let q=0; const nx=()=>{ if(q>=C.sheets.length) return; const i=q++, im=C.sheets[i]; im.onload=im.onerror=nx; im.src=C.prefix+String(i+1).padStart(2,'0')+'.webp'; }; nx(); nx(); };
     C.ready=()=>C.sheets.every(im=>im.complete&&im.naturalWidth>0); });
   /* each section's clip downloads only when you get close to it, so the rest of the page (photos, apps, orbit) loads first */
-  { const near=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const C=SC[e.target.dataset.sec]; if(C) C.load(); near.unobserve(e.target); } }),{rootMargin:'250% 0px'}); stages().forEach(st=>near.observe(st)); }
+  { const near=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const C=SC[e.target.dataset.sec]; if(C) C.load(); near.unobserve(e.target); } }),{rootMargin:'90% 0px'}); stages().forEach(st=>near.observe(st)); }
   let act=new Map(), tPrev=performance.now();
   function phoneStage(){ const now=performance.now(), dt=Math.min(100,now-tPrev); tPrev=now; const vh=innerHeight, vw=innerWidth;
     let on=null, bestD=1e9;
