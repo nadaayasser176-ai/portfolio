@@ -1085,7 +1085,7 @@ if(DATA.walk){ document.body.classList.add('walk');
   const fr=Array.from({length:total},(_,i)=>({s:sheets[Math.floor(i/PER)], x:(i%PER)*432}));   /* each frame = its sheet + where it sits on it */
   [3,1].forEach(st=>{ for(let i=0;i<sheets.length;i+=st) if(!order.includes(i)) order.push(i); });
   let q=0; const next=()=>{ if(q>=order.length) return; const i=order[q++], im=sheets[i]; im.onload=im.onerror=next; im.src=W.prefix+String(i+1).padStart(2,'0')+'.webp'; };
-  for(let k=0;k<4;k++) next();   /* 4 downloads at a time, spread over the whole film first */
+  if(innerWidth>640) for(let k=0;k<4;k++) next();   /* desktop only: on the phone every section has its own clip, so these frames are not needed */
   const ready=i=>fr[i].s.complete&&fr[i].s.naturalWidth>0;
   const PXD={hero:74,about:25,work:79,gallery:22,print:79,reels:81,clients:79,journey:22,toolkit:70,awards:22,contact:77};
   const PXM={hero:80,about:80,work:20,gallery:80,print:20,reels:20,clients:80,journey:20,toolkit:50,awards:80,contact:50};   /* phone: she crosses to the empty side of each section */
@@ -1119,7 +1119,10 @@ if(DATA.walk){ document.body.classList.add('walk');
   /* stages that have their own real clip: load its sheets and set the canvas to the clip's size */
   const SC=DATA.stageClips||{};
   stages().forEach((s,k)=>{ const C=SC[s.dataset.sec]; if(!C) return; s.classList.add('clip'); if(C.cut) s.classList.add('cut'); const cv=s.querySelector('canvas'); cv.width=C.w; cv.height=C.ch||C.h;
-    C.sheets=Array.from({length:Math.ceil(C.n/C.per)},(_,i)=>{ const im=new Image(); im.src=C.prefix+String(i+1).padStart(2,'0')+'.webp'; return im; }); });
+    C.sheets=Array.from({length:Math.ceil(C.n/C.per)},()=>new Image()); C.load=()=>{ if(C.loading) return; C.loading=true; C.sheets.forEach((im,i)=>im.src=C.prefix+String(i+1).padStart(2,'0')+'.webp'); };
+    C.ready=()=>C.sheets.every(im=>im.complete&&im.naturalWidth>0); });
+  /* each section's clip downloads only when you get close to it, so the rest of the page (photos, apps, orbit) loads first */
+  { const near=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const C=SC[e.target.dataset.sec]; if(C) C.load(); near.unobserve(e.target); } }),{rootMargin:'150% 0px'}); stages().forEach(st=>near.observe(st)); }
   let act=new Map(), tPrev=performance.now();
   function phoneStage(){ const now=performance.now(), dt=Math.min(100,now-tPrev); tPrev=now; const vh=innerHeight, vw=innerWidth;
     let on=null, bestD=1e9;
@@ -1138,6 +1141,7 @@ if(DATA.walk){ document.body.classList.add('walk');
     let A=act.get(k)||0;
     const C=SC[on.dataset.sec];
     if(C){ /* a real clip: once her stage reaches the middle of the screen it plays on its own, start to end */
+      C.load(); if(!C.ready()){ g.clearRect(0,0,cv.width,cv.height); return; }   /* waits until the whole clip is here, so it never stutters */
       if(on._t0==null && c<=.95) on._t0=now;   /* starts as soon as her stage is on screen, so it is never an empty band */
       if(on._t0!=null && (now-on._t0)/1000 > C.n/C.fps+.9) on._t0=now;   /* she walked out: after a short beat the scene plays again, so the stage is never left empty */
       const e=on._t0==null?-1:(now-on._t0)/1000, f=Math.max(0,Math.min(C.n-1,Math.floor(e*C.fps)));
