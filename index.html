@@ -753,14 +753,14 @@ const DATA = {
   /* cartoon of you: frames from far-left to far-right (face-00 … face-24) — her face follows the mouse */
   toon: { prefix:"face-", count:25 },
   /* one continuous shot of the cartoon, played by scroll: clip k = from section k to section k+1 (frames in walk/) */
-  stageClips: { about:{ prefix:"walk/about-", n:151, per:10, w:380, h:346, cy:10, ch:320, fps:20 },
-                work:{ prefix:"walk/work-", n:158, per:10, w:372, h:367, cy:23, ch:344, fps:20, cut:true },
-                gallery:{ prefix:"walk/des-", n:152, per:10, w:379, h:286, cy:4, ch:282, fps:20, cut:true },
-                reels:{ prefix:"walk/reel-", n:158, per:10, w:384, h:290, cy:6, ch:284, fps:20, cut:true },
-                print:{ prefix:"walk/print-", n:109, per:10, w:389, h:377, fps:20 },
-                clients:{ prefix:"walk/acct-", n:91, per:10, w:389, h:405, fps:20 },
-                journey:{ prefix:"walk/grad-", n:117, per:10, w:389, h:439, fps:20 },
-                awards:{ prefix:"walk/award-", n:116, per:10, w:389, h:374, fps:20 } },   /* phone: one continuous Flow clip per section stage (walks in, action, walks out) */
+  stageClips: { about:{ prefix:"walk/about-", n:151, per:10, w:528, h:480, cy:14, ch:444, fps:20 },
+                work:{ prefix:"walk/work-", n:158, per:10, w:516, h:510, cy:32, ch:478, fps:20, cut:true },
+                gallery:{ prefix:"walk/des-", n:152, per:10, w:527, h:397, cy:6, ch:391, fps:20, cut:true },
+                reels:{ prefix:"walk/reel-", n:158, per:10, w:533, h:403, cy:8, ch:395, fps:20, cut:true },
+                print:{ prefix:"walk/print-", n:109, per:10, w:540, h:523, fps:20 },
+                clients:{ prefix:"walk/acct-", n:91, per:10, w:540, h:563, fps:20 },
+                journey:{ prefix:"walk/grad-", n:117, per:10, w:540, h:610, fps:20 },
+                awards:{ prefix:"walk/award-", n:116, per:10, w:540, h:520, fps:20 } },   /* phone: one continuous Flow clip per section stage (walks in, action, walks out) */
   walk: { prefix:"walk/s-", per:10, clips:[95,95,95,95,95,95,1,95] },   /* frames packed 10 to an image (432px each, side by side) */   /* one clip per section: walk in, laptop, phone app, tablet, ring light, likes, journey, (toolkit), trophy */
   photoVideo: "",          /* e.g. "nada-move.mp4" — a white-background clip of you; plays instead of the photo */
   /* your reels & videos: video file (in work/), optional poster image, title, and a line */
@@ -867,20 +867,19 @@ const DATA = {
   stats: [ {n:"2",s:"nd",l:"AIM Awards"}, {n:"3",s:"",l:"Current roles"}, {n:"3",s:"",l:"App projects"}, {n:"5",s:"",l:"Courses"} ],
   // achievements, oldest first. "more" = extra photos shown in the lightbox
   awards: [
-    {img:"award-7", t:"AI Career Essentials", s:"Jul 2024 · ALX"},
-    {img:"award-6", t:"Effective Leadership", s:"Sep 2024 · HP LIFE"},
-    /* one event, two photos side by side in one frame (numbers = each photo's width / height) */
-    {img:"award-tv-4", pair:["award-tv-1"], ratio:[.801,.967], t:"On TV, talking about Wanas", s:"Apr 2025 · National Media Authority (Maspero), Cairo", tv:true},
-    {img:"award-4", t:"Business English", s:"May 2025 · MCIT"},
-    {img:"award-honor", pair:["award-honor-2"], ratio:[1.0,1.834], t:"Honored for Wanas", s:"May 2025 · Ministry of Youth & Sports, Egyptian-European Media Youth Summit"},
-    {img:"award-3", t:"2nd place, AIM Awards", s:"2025 · Al Asema app"},
+    {img:"award-1", t:"Star Employee", s:"Nov 2026 · Pure Spot Events"},
     {img:"award-2", t:"Graduated with honors", s:"Sep 2025 · Shorouk Academy"},
-    {img:"award-1", t:"Star Employee", s:"Nov 2026 · Pure Spot Events"}
+    {img:"award-3", t:"2nd place, AIM Awards", s:"2025 · Al Asema app"},
+    {img:"award-honor", pair:["award-honor-2"], ratio:[1.0,1.834], t:"Honored for Wanas", s:"May 2025 · Ministry of Youth & Sports, Egyptian-European Media Youth Summit"},
+    {img:"award-4", t:"Business English", s:"May 2025 · MCIT"},
+    {img:"award-tv-4", pair:["award-tv-1"], ratio:[.801,.967], t:"On TV, talking about Wanas", s:"Apr 2025 · National Media Authority (Maspero), Cairo", tv:true},
+    {img:"award-6", t:"Effective Leadership", s:"Sep 2024 · HP LIFE"},
+    {img:"award-7", t:"AI Career Essentials", s:"Jul 2024 · ALX"}
   ],
   certificates: [
-    {img:"cert-freelance", t:"El-Freelancers Training", s:"Microsoft & Supreme Council of Universities · Mar 2022"},
+    {img:"cert-depi", t:"UI & UX Web Designer · Digital Egypt Pioneers (DEPI)", s:"MCIT · Nov 2024 – May 2025"},
     {t:"Digital Marketing", s:"Google · Jun 2022"},
-    {img:"cert-depi", t:"UI & UX Web Designer · Digital Egypt Pioneers (DEPI)", s:"MCIT · Nov 2024 – May 2025"}
+    {img:"cert-freelance", t:"El-Freelancers Training", s:"Microsoft & Supreme Council of Universities · Mar 2022"}
   ],
   email: "nadaayasser176@gmail.com",
   socials: [ {name:"Behance",url:"https://www.behance.net/nadayasser88"}, {name:"LinkedIn",url:"https://www.linkedin.com/in/nada-yasser-560978252"}, {name:"My CV (PDF)",url:"Nada_Yasser_CV.pdf"}, {name:"+20 112 050 9797",url:"tel:+201120509797"} ]
@@ -1207,12 +1206,6 @@ const lb=$('#lb'), lbi=lb.querySelector('img'), lbv=lb.querySelector('video'); l
 function show(){ const it=set[at]; lb.classList.toggle('vid',!!it.video); if(it.video){ lbv.src=VID(it.video); lbv.muted=false; lbv.play().catch(()=>{}); } else { lbv.pause(); lbi.src=IM(it.img); } $('#lbCap').textContent=`${set[at].label} · ${at+1} / ${set.length}`; }
 function open(list,i){ set=list; at=i; show(); lb.classList.add('on'); }
 const close=()=>{ lb.classList.remove('on'); lbv.pause(); }, step=k=>{ at=(at+k+set.length)%set.length; show(); };
-/* links: open them even when the page sits inside a frame that blocks new tabs; phone and email are also copied */
-const toast=t=>{ let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;background:#2a1b2e;color:#fff;font-size:13px;padding:10px 16px;border-radius:16px;max-width:86vw;text-align:center;line-height:1.35;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);transition:opacity .3s;pointer-events:none'; document.body.appendChild(el); } el.textContent=t; el.style.opacity=1; clearTimeout(el._t); el._t=setTimeout(()=>el.style.opacity=0,2200); };
-document.addEventListener('click', e => { const a=e.target.closest('a[href]'); if(!a) return; const h=a.getAttribute('href'); if(!h||h[0]==='#') return;
-  if(/^(tel|mailto):/.test(h)){ const v=h.replace(/^(tel|mailto):/,''); try{ navigator.clipboard.writeText(v); toast((h.startsWith('tel')?'Phone number':'Email')+' copied: '+v); }catch(_){} return; }
-  if(a.target==='_blank'){ e.preventDefault(); e.stopImmediatePropagation(); const url=a.href; let w=null; try{ w=window.open(url,'_blank'); if(w) w.opener=null; }catch(_){}
-    if(!w){ try{ navigator.clipboard.writeText(url); }catch(_){} toast('This preview cannot open new tabs. The link was copied: '+url.replace(/^https?:\/\//,'')); } } }, true);
 document.addEventListener('click', e => {
   const ce=e.target.closest('[data-cert]'); if(ce){ const L=DATA.certificates.filter(c=>c.img).map(c=>({img:c.img,label:c.t})); open(L, L.findIndex(x=>x.img===DATA.certificates[+ce.dataset.cert].img)); return; }
   const api=e.target.closest('[data-ap]'); if(api){ const a=DATA.accounts.find(x=>x.name===api.dataset.ap), L=[...(a.posts||[]),...(a.carousel||[])].map(n=>({img:n,label:a.name})); open(L, L.findIndex(x=>x.img===api.dataset.n)); return; }
