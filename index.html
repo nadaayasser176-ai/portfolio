@@ -415,6 +415,8 @@ a.acct:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
 .pcol.dn{animation-direction:reverse}
 .pwall:hover .pcol,.pwall.hold .pcol{animation-play-state:paused}
 .jsd{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.jsd:active{cursor:grabbing}
+.pwall.jsd{touch-action:none}
+@media(max-width:640px){.pwall{height:min(56vh,440px)}}
 .jsd .vrow,.jsd .pcol{animation:none!important;will-change:transform}.jsd img{-webkit-user-drag:none}
 @keyframes pup{to{transform:translateY(calc(-50% - 6px))}}
 .pcol figure{flex:none;margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 18px 30px -16px rgba(58,29,63,.5);cursor:zoom-in}
@@ -679,7 +681,7 @@ video.mini{mix-blend-mode:multiply}
       <h2 class="display reveal">Designs <span class="pink">that post.</span></h2>
       <div class="vcount reveal"><b id="pN"></b><span>social posts here, for 60 Arabia, ANF,<br>Wanas, Al Asema and more</span></div>
       <div class="pwall" id="pwall"></div>
-      <p class="rhint">Scroll or drag to move the posts faster · tap a post to open it</p>
+      <p class="rhint">Scroll or swipe up and down to move the posts · tap a post to open it</p>
       <div class="cars" id="cars"></div>
     </div>
   </section>
@@ -703,7 +705,7 @@ video.mini{mix-blend-mode:multiply}
       <div class="vcount reveal"><b id="vN"></b><span>videos here, and many more,<br>all made by me from idea to edit</span></div>
       <div class="vwall" id="vWall"></div>
       <p class="vmore"><b>And many more.</b> This wall is only part of my videos. Tap any one to watch it.</p>
-      <p class="rhint">Drag or scroll to move the videos faster</p>
+      <p class="rhint">Scroll or swipe left and right to move the videos</p>
     </div>
   </section>
 
@@ -807,7 +809,7 @@ const DATA = {
   resume:    "Nada_Yasser_CV.pdf",
   about: {
     title: ["Creative with", "strategy."],
-    text:  "Hi, I’m Nada Yasser, a passionate UI/UX Designer with a background in Advertising and PR. I focus on designing intuitive and visually engaging digital experiences that connect users with brands seamlessly, blending creativity, strategy, and functionality in every project. I also create social media content, montages, AI videos and AI-powered visuals.",
+    text:  "Hi, I’m Nada Yasser, and I take on multiple roles in content creation. With a background in Advertising and Public Relations, I work as a social media specialist, graphic designer, video editor, AI content creator, media coverage specialist and UI/UX designer. Together, these skills let me deliver complete, consistent content for a brand, from the first idea to the final post.",
     services: ["Printed materials design","App & web design","Digital marketing","Video editing"],
     facts: [ {n:"3", l:"Current roles"}, {n:"2nd", l:"AIM Awards"}, {n:"45+", l:"Designs here"} ]
   },
@@ -924,17 +926,17 @@ const drift=(W,axis)=>{ const rows=[...W.children[0].classList.contains('pplane'
   new IntersectionObserver((e,o)=>{ if(!e[0].isIntersecting) return; meas(); W.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager'); o.disconnect(); },{rootMargin:'100% 0px'}).observe(W);   /* the walls move pictures into view without scrolling, so load them all once the wall is near */ addEventListener('resize',meas);
   (function tick(t){ const dt=Math.min(50,t-(last||t))/1000; last=t; requestAnimationFrame(tick); if(!on||drag) return;
     st.forEach(o=>{ if(!hov) o.p+=o.dir*o.half/o.dur*dt; o.p+=fling*dt; put(o); }); fling*=Math.pow(.05,dt); if(Math.abs(fling)<4) fling=0; })(0);
-  W.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hov=true; });
-  W.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hov=false; });
+  /* it keeps drifting slowly on its own, also under the mouse */
+
   W.addEventListener('pointerdown',e=>{ if(e.button) return; meas(); drag={x:e.clientX,y:e.clientY,t:performance.now(),v:0,m:e.pointerType==='mouse'}; moved=0; fling=0; });
   addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
-    const d=axis==='x'?dx:(drag.m?dy:dx+dy*0); if(!drag.m&&axis==='y'&&Math.abs(dy)>Math.abs(dx)*1.2&&moved<8){ drag=null; return; }
-    moved+=Math.abs(d); const now=performance.now(), k=d*(axis==='y'&&!drag.m?1.4:1.6); st.forEach(o=>{ o.p+=k; put(o); });
+    const d=axis==='x'?dx:dy;
+    moved+=Math.abs(d); const now=performance.now(), k=d*1.5; st.forEach(o=>{ o.p+=k; put(o); });
     drag.v=.7*drag.v+.3*(k/Math.max(8,now-drag.t)*1000); drag.x=e.clientX; drag.y=e.clientY; drag.t=now; });
   const up=()=>{ if(!drag) return; fling=Math.max(-4000,Math.min(4000,drag.v)); drag=null; };
   addEventListener('pointerup',up); addEventListener('pointercancel',up);
-  let ly=scrollY; addEventListener('scroll',()=>{ const d=scrollY-ly; ly=scrollY; if(!on||drag||Math.abs(d)>400) return; st.forEach(o=>{ o.p+=o.dir*Math.abs(d)*1.3*(d<0?-1:1); put(o); }); },{passive:true});
-  W.addEventListener('wheel',e=>{ const h=axis==='x'?(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0)):0; if(!h) return; e.preventDefault(); st.forEach(o=>{ o.p-=h*1.2; put(o); }); },{passive:false});
+
+  W.addEventListener('wheel',e=>{ const h=axis==='x'?(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY):e.deltaY; if(!h) return; e.preventDefault(); const k=(e.deltaMode===1?32:1)*h; fling=0; st.forEach(o=>{ o.p-=k*1.1; put(o); }); },{passive:false});   /* mouse over the wall: the wheel moves the videos left and right, the posts up and down */
   W.addEventListener('click',e=>{ if(moved>8){ e.stopPropagation(); e.preventDefault(); } },true);
   W.addEventListener('dragstart',e=>e.preventDefault()); };
 const MINI = DATA.photoVideo ? `<video class="mini" src="${VID(DATA.photoVideo)}" autoplay muted loop playsinline></video>` : `<img class="mini realc solo" fetchpriority="high" src="${IM(DATA.photo)}" alt="${esc(DATA.fullName)}">`;
