@@ -269,6 +269,8 @@ a.acct:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
 .proof figcaption b,.certrow figcaption b{display:block;font-size:13px;line-height:1.2}
 .proof figcaption small,.certrow figcaption small{display:block;margin-top:3px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;opacity:.85}
 .proof .tv{position:absolute;top:10px;left:10px;background:var(--pink);color:#fff;font-size:10px;font-family:var(--mono);padding:4px 8px;border-radius:20px}
+.wyear{flex:0 0 100%;font-family:'YearFace',var(--display);font-size:46px;line-height:1;color:var(--pink2);margin:8px 0 -14px;display:flex;align-items:center;gap:14px}
+.wyear::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,rgba(200,85,168,.4),transparent)}
 .wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:34px 22px;margin-top:30px;padding:10px 0 20px}
 .pol{width:calc((100% - 44px)/3);max-width:240px;background:#fff;padding:10px 10px 14px;box-shadow:0 18px 36px -14px rgba(58,29,63,.35);position:relative;transition:transform .4s;cursor:zoom-in}
 .pol:nth-child(4n+1){transform:rotate(-3deg)}.pol:nth-child(4n+2){transform:rotate(2.5deg) translateY(12px)}.pol:nth-child(4n+3){transform:rotate(-1.5deg) translateY(-4px)}.pol:nth-child(4n){transform:rotate(3.5deg) translateY(8px)}
@@ -751,14 +753,14 @@ const DATA = {
   /* cartoon of you: frames from far-left to far-right (face-00 … face-24) — her face follows the mouse */
   toon: { prefix:"face-", count:25 },
   /* one continuous shot of the cartoon, played by scroll: clip k = from section k to section k+1 (frames in walk/) */
-  stageClips: { about:{ prefix:"walk/about-", n:151, per:10, w:528, h:480, cy:14, ch:444, fps:20 },
-                work:{ prefix:"walk/work-", n:158, per:10, w:516, h:510, cy:32, ch:478, fps:20, cut:true },
-                gallery:{ prefix:"walk/des-", n:152, per:10, w:527, h:397, cy:6, ch:391, fps:20, cut:true },
-                reels:{ prefix:"walk/reel-", n:158, per:10, w:533, h:403, cy:8, ch:395, fps:20, cut:true },
-                print:{ prefix:"walk/print-", n:109, per:10, w:540, h:523, fps:20 },
-                clients:{ prefix:"walk/acct-", n:91, per:10, w:540, h:563, fps:20 },
-                journey:{ prefix:"walk/grad-", n:117, per:10, w:540, h:610, fps:20 },
-                awards:{ prefix:"walk/award-", n:116, per:10, w:540, h:520, fps:20 } },   /* phone: one continuous Flow clip per section stage (walks in, action, walks out) */
+  stageClips: { about:{ prefix:"walk/about-", n:151, per:10, w:380, h:346, cy:10, ch:320, fps:20 },
+                work:{ prefix:"walk/work-", n:158, per:10, w:372, h:367, cy:23, ch:344, fps:20, cut:true },
+                gallery:{ prefix:"walk/des-", n:152, per:10, w:379, h:286, cy:4, ch:282, fps:20, cut:true },
+                reels:{ prefix:"walk/reel-", n:158, per:10, w:384, h:290, cy:6, ch:284, fps:20, cut:true },
+                print:{ prefix:"walk/print-", n:109, per:10, w:389, h:377, fps:20 },
+                clients:{ prefix:"walk/acct-", n:91, per:10, w:389, h:405, fps:20 },
+                journey:{ prefix:"walk/grad-", n:117, per:10, w:389, h:439, fps:20 },
+                awards:{ prefix:"walk/award-", n:116, per:10, w:389, h:374, fps:20 } },   /* phone: one continuous Flow clip per section stage (walks in, action, walks out) */
   walk: { prefix:"walk/s-", per:10, clips:[95,95,95,95,95,95,1,95] },   /* frames packed 10 to an image (432px each, side by side) */   /* one clip per section: walk in, laptop, phone app, tablet, ring light, likes, journey, (toolkit), trophy */
   photoVideo: "",          /* e.g. "nada-move.mp4" — a white-background clip of you; plays instead of the photo */
   /* your reels & videos: video file (in work/), optional poster image, title, and a line */
@@ -876,9 +878,9 @@ const DATA = {
     {img:"award-1", t:"Star Employee", s:"Nov 2026 · Pure Spot Events"}
   ],
   certificates: [
-    {img:"cert-depi", t:"UI & UX Web Designer · Digital Egypt Pioneers (DEPI)", s:"MCIT · Nov 2024 – May 2025"},
     {img:"cert-freelance", t:"El-Freelancers Training", s:"Microsoft & Supreme Council of Universities · Mar 2022"},
-    {t:"Digital Marketing", s:"Google · Jun 2022"}
+    {t:"Digital Marketing", s:"Google · Jun 2022"},
+    {img:"cert-depi", t:"UI & UX Web Designer · Digital Egypt Pioneers (DEPI)", s:"MCIT · Nov 2024 – May 2025"}
   ],
   email: "nadaayasser176@gmail.com",
   socials: [ {name:"Behance",url:"https://www.behance.net/nadayasser88"}, {name:"LinkedIn",url:"https://www.linkedin.com/in/nada-yasser-560978252"}, {name:"My CV (PDF)",url:"Nada_Yasser_CV.pdf"}, {name:"+20 112 050 9797",url:"tel:+201120509797"} ]
@@ -979,7 +981,7 @@ const mq = DATA.skills.map(s=>`<span>${esc(s)}</span>`).join('');
 $('#marquee').innerHTML = mq + mq;
 $('#orbit').innerHTML = DATA.skills.map(s=>`<span>${esc(s)}</span>`).join('');
 const AW=[], AWi=[]; DATA.awards.forEach(a=>{ AWi.push(AW.length); [a.img,...(a.pair||[]),...(a.more||[])].forEach(n=>AW.push({img:n,label:a.t})); });
-$('#wall').innerHTML = DATA.awards.map((a,i)=>`<div class="pol reveal${a.pair?' wide':''}" data-aw="${AWi[i]}">${a.pair ? `<div class="duo">${[a.img,...a.pair].map((n,k)=>`<img src="${IM(n)}" alt="${esc(a.t)}" loading="lazy" style="flex:${a.ratio[k]}">`).join('')}</div>` : `<img src="${IM(a.img)}" alt="${esc(a.t)}" loading="lazy">`}${a.tv?'<span class="tv">📺 On TV</span>':''}${a.more?`<span class="more">+${a.more.length}</span>`:''}<b>${esc(a.t)}</b><small>${esc(a.s)}</small><span class="n">${String(i+1).padStart(2,'0')}</span></div>`).join('');
+$('#wall').innerHTML = DATA.awards.map((a,i)=>{ const yr=(a.s.match(/20\d\d/)||[''])[0], prev=i?(DATA.awards[i-1].s.match(/20\d\d/)||[''])[0]:''; return (yr&&yr!==prev?`<div class="wyear">${yr}</div>`:'')+`<div class="pol reveal${a.pair?' wide':''}" data-aw="${AWi[i]}">${a.pair ? `<div class="duo">${[a.img,...a.pair].map((n,k)=>`<img src="${IM(n)}" alt="${esc(a.t)}" loading="lazy" style="flex:${a.ratio[k]}">`).join('')}</div>` : `<img src="${IM(a.img)}" alt="${esc(a.t)}" loading="lazy">`}${a.tv?'<span class="tv">📺 On TV</span>':''}${a.more?`<span class="more">+${a.more.length}</span>`:''}<b>${esc(a.t)}</b><small>${esc(a.s)}</small><span class="n">${String(i+1).padStart(2,'0')}</span></div>`; }).join('');
 $('#certs').innerHTML = DATA.certificates.map((c,i) => c.img ? `<figure class="certi reveal" style="--r:${[-2,1.5,-1][i%3]}deg" data-cert="${i}"><img src="${IM(c.img)}" alt="${esc(c.t)}"><span class="seal">★</span><figcaption><b>${esc(c.t)}</b><small>${esc(c.s)}</small></figcaption></figure>` : `<div class="certp reveal" style="--r:${[-4,2,-2][i%3]}deg"><span class="seal">★</span><small class="ct">Certificate</small><b>${esc(c.t)}</b><small>${esc(c.s)}</small></div>`).join('');
 const [u, d] = DATA.email.split('@');
 $('#mail').href = 'mailto:' + DATA.email;
@@ -1032,7 +1034,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting)
 $('#ldName').textContent = DATA.fullName;
 (() => { const el=$('#ldCount'), t0=performance.now(); let shown=0;
   const t=setInterval(()=>{ const im=[...document.images], done=im.filter(i=>i.complete).length, real=im.length?done/im.length*100:100;
-    const goal = performance.now()-t0>5000 ? 100 : real; shown=Math.min(goal, shown+Math.max(1,(goal-shown)*.2)); el.textContent=Math.round(shown);
+    const goal = performance.now()-t0>1600 ? 100 : real; shown=Math.min(goal, shown+Math.max(1,(goal-shown)*.2)); el.textContent=Math.round(shown);
     if(shown>=100){ clearInterval(t); setTimeout(()=>{$('#loader').classList.add('done'); document.querySelectorAll('.reveal').forEach(e=>io.observe(e));},250); } },40); })();
 
 /* real -> cartoon */
@@ -1122,12 +1124,12 @@ if(DATA.walk){ document.body.classList.add('walk');
     C.sheets=Array.from({length:Math.ceil(C.n/C.per)},()=>new Image()); C.load=()=>{ if(C.loading) return; C.loading=true; C.sheets.forEach((im,i)=>im.src=C.prefix+String(i+1).padStart(2,'0')+'.webp'); };
     C.ready=()=>C.sheets.every(im=>im.complete&&im.naturalWidth>0); });
   /* each section's clip downloads only when you get close to it, so the rest of the page (photos, apps, orbit) loads first */
-  { const near=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const C=SC[e.target.dataset.sec]; if(C) C.load(); near.unobserve(e.target); } }),{rootMargin:'150% 0px'}); stages().forEach(st=>near.observe(st)); }
+  { const near=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const C=SC[e.target.dataset.sec]; if(C) C.load(); near.unobserve(e.target); } }),{rootMargin:'250% 0px'}); stages().forEach(st=>near.observe(st)); }
   let act=new Map(), tPrev=performance.now();
   function phoneStage(){ const now=performance.now(), dt=Math.min(100,now-tPrev); tPrev=now; const vh=innerHeight, vw=innerWidth;
     let on=null, bestD=1e9;
     stages().forEach((s,k)=>{ const r=s.getBoundingClientRect(), c=(r.top+r.bottom)/2/vh; s._c=c; s._k=k;
-      if(c>1.15||c<-.25) s._t0=null;   /* left the screen: next time it comes up, she plays again */
+      if(c>1.15||c<-.25){ s._t0=null; s._e=null; }   /* left the screen: next time it comes up, she plays again */
       if(c<.93&&c>.05){ const d=Math.abs(c-.5); if(d<bestD){bestD=d;on=s;} } });   /* she is only on the stage while it is well in view */
     stages().forEach(s=>{ if(s!==on) s.querySelector('canvas').style.opacity=0; });
     soloPhone(!!on); if(!on) return;
@@ -1141,10 +1143,12 @@ if(DATA.walk){ document.body.classList.add('walk');
     let A=act.get(k)||0;
     const C=SC[on.dataset.sec];
     if(C){ /* a real clip: once her stage reaches the middle of the screen it plays on its own, start to end */
-      C.load(); if(!C.ready()){ g.clearRect(0,0,cv.width,cv.height); return; }   /* waits until the whole clip is here, so it never stutters */
-      if(on._t0==null && c<=.95) on._t0=now;   /* starts as soon as her stage is on screen, so it is never an empty band */
-      if(on._t0!=null && (now-on._t0)/1000 > C.n/C.fps+.9) on._t0=now;   /* she walked out: after a short beat the scene plays again, so the stage is never left empty */
-      const e=on._t0==null?-1:(now-on._t0)/1000, f=Math.max(0,Math.min(C.n-1,Math.floor(e*C.fps)));
+      C.load(); const ok=i=>{ const im=C.sheets[i]; return im&&im.complete&&im.naturalWidth>0; };
+      if(!ok(0)){ g.clearRect(0,0,cv.width,cv.height); return; }   /* her first steps are here: she can start */
+      if(on._e==null && c<=.95) on._e=0;   /* starts as soon as her stage is on screen */
+      if(on._e!=null){ const nf=Math.min(C.n-1,Math.floor((on._e+dt/1000)*C.fps)); if(ok(Math.floor(nf/C.per))) on._e+=dt/1000; }   /* the next part not downloaded yet: she waits a beat instead of jumping */
+      if(on._e!=null && on._e > C.n/C.fps+.9) on._e=0;   /* she walked out: after a short beat the scene plays again */
+      const e=on._e==null?-1:on._e, f=Math.max(0,Math.min(C.n-1,Math.floor(e*C.fps)));
       cv.style.transform='none'; cv.style.opacity=1;   /* the clip is cropped so she starts and ends outside it: she walks in and out herself */
       const im=C.sheets[Math.floor(f/C.per)]; const cy=C.cy||0, ch=C.ch||C.h; g.clearRect(0,0,C.w,ch);
       if(im&&im.complete&&im.naturalWidth) g.drawImage(im,(f%C.per)*C.w,cy,C.w,ch,0,0,C.w,ch);
