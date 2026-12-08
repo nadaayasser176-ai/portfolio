@@ -414,6 +414,8 @@ a.acct:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
 .pcol{flex:1;display:flex;flex-direction:column;gap:12px;animation:pup var(--d) linear infinite}
 .pcol.dn{animation-direction:reverse}
 .pwall:hover .pcol,.pwall.hold .pcol{animation-play-state:paused}
+.jsd{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.jsd:active{cursor:grabbing}
+.jsd .vrow,.jsd .pcol{animation:none!important;will-change:transform}.jsd img{-webkit-user-drag:none}
 @keyframes pup{to{transform:translateY(calc(-50% - 6px))}}
 .pcol figure{flex:none;margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 18px 30px -16px rgba(58,29,63,.5);cursor:zoom-in}
 .pcol img{display:block;width:100%;height:auto}
@@ -677,6 +679,7 @@ video.mini{mix-blend-mode:multiply}
       <h2 class="display reveal">Designs <span class="pink">that post.</span></h2>
       <div class="vcount reveal"><b id="pN"></b><span>social posts here, for 60 Arabia, ANF,<br>Wanas, Al Asema and more</span></div>
       <div class="pwall" id="pwall"></div>
+      <p class="rhint">Scroll or drag to move the posts faster · tap a post to open it</p>
       <div class="cars" id="cars"></div>
     </div>
   </section>
@@ -700,6 +703,7 @@ video.mini{mix-blend-mode:multiply}
       <div class="vcount reveal"><b id="vN"></b><span>videos here, and many more,<br>all made by me from idea to edit</span></div>
       <div class="vwall" id="vWall"></div>
       <p class="vmore"><b>And many more.</b> This wall is only part of my videos. Tap any one to watch it.</p>
+      <p class="rhint">Drag or scroll to move the videos faster</p>
     </div>
   </section>
 
@@ -764,7 +768,7 @@ const DATA = {
   role:      ["One person,", "the whole content team."],
   roles: [ {t:"Social Media Specialist", to:"#clients", c:"#fde4f2"}, {t:"Graphic Designer", to:"#gallery", c:"#fff3c9"},
            {t:"Video Editor", to:"#reels", c:"#e2f0ff"}, {t:"AI Content Creator", to:"#reels", c:"#ece4ff"},
-           {t:"Media Coverage Specialist", to:"#clients", c:"#ffe4dc"}, {t:"Print Designer", to:"#print", c:"#e3f7ea"}, {t:"UI/UX Designer", to:"#work", c:"#fde4f2"} ],
+           {t:"Media Coverage Specialist", to:"#clients", c:"#ffe4dc"}, {t:"UI/UX Designer", to:"#work", c:"#fde4f2"} ],
   intro:     "I plan the social media, design the posts and prints, edit the videos, create with AI and cover events live.",
   photo:     "real-1",          /* your real photo, with its own background */
   /* cartoon of you: frames from far-left to far-right (face-00 … face-24) — her face follows the mouse */
@@ -907,6 +911,31 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IM = n => (window.IMAGES && IMAGES[n]) || ('work/' + (/\.\w+$/.test(n) ? n : n + '.webp'));
 const VID = n => 'work/' + n;
+/* walls that drift on their own and can be grabbed: drag or swipe to push them faster, they glide back to their own pace */
+const drift=(W,axis)=>{ const rows=[...W.children[0].classList.contains('pplane')?W.children[0].children:W.children];
+  W.classList.add('jsd'); let on=false, hov=false, drag=null, fling=0, moved=0, last=0;
+  const st=rows.map(r=>({r, dir:/\b(rev|dn)\b/.test(r.className)?1:-1, dur:parseFloat(r.style.getPropertyValue('--d'))||45, p:0, half:0}));
+  st.forEach(o=>o.n=o.r.children.length/2);
+  const meas=()=>st.forEach(o=>{ const c=o.r.children, off=e=>axis==='x'?e.offsetLeft:e.offsetTop; if(!c[o.n]) return; o.half=off(c[o.n])-off(c[0]);
+    const need=(axis==='x'?W.clientWidth:W.clientHeight*1.6)+o.half; let len=off(c[c.length-1])-off(c[0]);
+    while(o.half>0&&len<need){ for(let k=0;k<o.n;k++) o.r.appendChild(c[k].cloneNode(true)); len+=o.half; } });
+  const put=o=>{ if(!o.half) return; o.p=((o.p%o.half)-o.half)%o.half; o.r.style.transform=axis==='x'?`translateX(${o.p}px)`:`translateY(${o.p}px)`; };
+  new IntersectionObserver(e=>{ on=e[0].isIntersecting; if(on) meas(); }).observe(W); addEventListener('resize',meas);
+  (function tick(t){ const dt=Math.min(50,t-(last||t))/1000; last=t; requestAnimationFrame(tick); if(!on||drag) return;
+    st.forEach(o=>{ if(!hov) o.p+=o.dir*o.half/o.dur*dt; o.p+=fling*dt; put(o); }); fling*=Math.pow(.05,dt); if(Math.abs(fling)<4) fling=0; })(0);
+  W.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hov=true; });
+  W.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hov=false; });
+  W.addEventListener('pointerdown',e=>{ if(e.button) return; meas(); drag={x:e.clientX,y:e.clientY,t:performance.now(),v:0,m:e.pointerType==='mouse'}; moved=0; fling=0; });
+  addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    const d=axis==='x'?dx:(drag.m?dy:dx+dy*0); if(!drag.m&&axis==='y'&&Math.abs(dy)>Math.abs(dx)*1.2&&moved<8){ drag=null; return; }
+    moved+=Math.abs(d); const now=performance.now(), k=d*(axis==='y'&&!drag.m?1.4:1.6); st.forEach(o=>{ o.p+=k; put(o); });
+    drag.v=.7*drag.v+.3*(k/Math.max(8,now-drag.t)*1000); drag.x=e.clientX; drag.y=e.clientY; drag.t=now; });
+  const up=()=>{ if(!drag) return; fling=Math.max(-4000,Math.min(4000,drag.v)); drag=null; };
+  addEventListener('pointerup',up); addEventListener('pointercancel',up);
+  let ly=scrollY; addEventListener('scroll',()=>{ const d=scrollY-ly; ly=scrollY; if(!on||drag||Math.abs(d)>400) return; st.forEach(o=>{ o.p+=o.dir*Math.abs(d)*1.3*(d<0?-1:1); put(o); }); },{passive:true});
+  W.addEventListener('wheel',e=>{ const h=axis==='x'?(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0)):0; if(!h) return; e.preventDefault(); st.forEach(o=>{ o.p-=h*1.2; put(o); }); },{passive:false});
+  W.addEventListener('click',e=>{ if(moved>8){ e.stopPropagation(); e.preventDefault(); } },true);
+  W.addEventListener('dragstart',e=>e.preventDefault()); };
 const MINI = DATA.photoVideo ? `<video class="mini" src="${VID(DATA.photoVideo)}" autoplay muted loop playsinline></video>` : `<img class="mini realc solo" src="${IM(DATA.photo)}" alt="${esc(DATA.fullName)}">`;
 
 $('#logo').innerHTML = esc(DATA.shortName) + '<i></i>';
@@ -975,7 +1004,7 @@ const G = DATA.gallery;
 $('#pN').textContent = G.length+'+';
 { const cols=[[],[],[]]; G.forEach((g,i)=>cols[i%3].push(i));
   $('#pwall').innerHTML = `<div class="pplane">${cols.map((c,n)=>{ const one=c.map(i=>`<figure data-i="${i}"><img src="${IM(G[i].img)}" alt="${esc(G[i].label)}"></figure>`).join(''); return `<div class="pcol${n%2?' dn':''}" style="--d:${[34,40,37][n]}s">${one+one}</div>`; }).join('')}</div>`;
-  const W=$('#pwall'); W.addEventListener('touchstart',()=>W.classList.add('hold'),{passive:true}); W.addEventListener('touchend',()=>setTimeout(()=>W.classList.remove('hold'),1500),{passive:true}); }
+  drift($('#pwall'),'y'); }
 /* carousels: the slides side by side, so the panorama reads as one */
 $('#cars').innerHTML = (DATA.carousels||[]).map((c,k)=>`<div class="car reveal"><h5>${esc(c.label)} · ${c.imgs.length} slides that join into one picture</h5>
   <div class="pano" style="--n:${c.imgs.length}">${c.imgs.map((n,j)=>`<img src="${IM(n)}" alt="${esc(c.label)} slide ${j+1}" data-car="${k}" data-j="${j}">`).join('')}<span class="pframe"></span></div>
@@ -1023,7 +1052,7 @@ else {
   tall.forEach((k,n)=>rows[n%3].push(k)); wide.forEach((k,n)=>rows[(n+2)%3].splice(1,0,k));
   /* each row has its own videos (none shared with the rows above or below) and loops forever */
   $('#vWall').innerHTML=rows.map((o,n)=>{ const one=o.map(k=>tile(R[k],k)).join('')+(n===2?more:''); return `<div class="vrow${n%2?' rev':''}" style="--d:${[48,58,52][n]}s">${one+one}</div>`; }).join('');
-  const W=$('#vWall'); W.addEventListener('touchstart',()=>W.classList.add('hold'),{passive:true}); W.addEventListener('touchend',()=>setTimeout(()=>W.classList.remove('hold'),1500),{passive:true});
+  const W=$('#vWall'); drift(W,'x');
   W.onclick=e=>{ const c=e.target.closest('.vc[data-v]'); if(!c) return; const r=R[+c.dataset.v];
     if(r.url) return window.open(r.url,'_blank');
     const V=R.filter(x=>x.video); open(V.map(x=>({video:x.video,label:x.title})),V.indexOf(r)); };
