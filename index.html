@@ -269,6 +269,18 @@ a.acct:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
 .proof figcaption b,.certrow figcaption b{display:block;font-size:13px;line-height:1.2}
 .proof figcaption small,.certrow figcaption small{display:block;margin-top:3px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;opacity:.85}
 .proof .tv{position:absolute;top:10px;left:10px;background:var(--pink);color:#fff;font-size:10px;font-family:var(--mono);padding:4px 8px;border-radius:20px}
+.rorb{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
+.rorb a{position:absolute;left:0;top:0;padding:9px 16px;border-radius:99px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap;will-change:transform;pointer-events:auto;
+  background:linear-gradient(160deg,#fff 0%,var(--c) 55%,var(--c) 100%);border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.9),inset 0 -3px 6px rgba(58,29,63,.10),0 5px 0 rgba(58,29,63,.10),0 14px 22px -8px rgba(58,29,63,.35)}
+.rorb a::after{content:"";position:absolute;left:14%;right:40%;top:3px;height:35%;border-radius:99px;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,0));pointer-events:none}
+#hero .mini.realc{position:relative;z-index:6}
+.rme{display:none}
+@media(max-width:640px){.rme{display:block;position:relative;z-index:6;width:min(58vw,240px);height:auto;margin:34px auto 40px;filter:drop-shadow(0 20px 26px rgba(120,40,110,.22))} .rorb a{font-size:13px;padding:8px 13px}}
+.stk{display:flex;flex-wrap:wrap;gap:10px 8px;margin:18px 0 16px;max-width:560px}
+.st{display:inline-block;padding:8px 14px;border-radius:12px;background:var(--c);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;box-shadow:0 8px 16px -10px rgba(58,29,63,.45),inset 0 0 0 1px rgba(58,29,63,.06);transform:rotate(var(--r));animation:sway 3.4s ease-in-out infinite;animation-delay:var(--d);transition:transform .2s}
+.st:hover{transform:rotate(0) scale(1.08);animation-play-state:paused}
+@keyframes sway{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(calc(var(--r) * -.6)) translateY(-3px)}}
 .wyear{flex:0 0 100%;font-family:'YearFace',var(--display);font-size:46px;line-height:1;color:var(--pink2);margin:8px 0 -14px;display:flex;align-items:center;gap:14px}
 .wyear::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,rgba(200,85,168,.4),transparent)}
 .wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:34px 22px;margin-top:30px;padding:10px 0 20px}
@@ -628,10 +640,12 @@ video.mini{mix-blend-mode:multiply}
 <main>
   <section id="hero" class="glow-r">
     <div class="giant" id="heroGiant"></div>
+    <div class="rorb" id="rorb"></div>
     <div class="L">
       <div class="hi reveal">Hi, I'm <b id="fullName"></b> —</div>
       <h1 class="display reveal" id="roleTitle"></h1>
       <p class="reveal" id="intro"></p>
+      <img class="rme" id="rme" alt="">
       <div class="btns reveal">
         <a href="#work" class="btn primary">See my work ↘</a>
         <a href="#" class="btn" id="resumeBtn" target="_blank">Download my CV</a>
@@ -747,8 +761,11 @@ video.mini{mix-blend-mode:multiply}
 const DATA = {
   shortName: "Nada",
   fullName:  "Nada Yasser",
-  role:      ["Social Media", "Specialist."],
-  intro:     "I design apps, brands and scroll-stopping social content — from Figma prototypes to Reels and AI video.",
+  role:      ["One person,", "the whole content team."],
+  roles: [ {t:"Social Media Specialist", to:"#clients", c:"#fde4f2"}, {t:"Graphic Designer", to:"#gallery", c:"#fff3c9"},
+           {t:"Video Editor", to:"#reels", c:"#e2f0ff"}, {t:"AI Content Creator", to:"#reels", c:"#ece4ff"},
+           {t:"Media Coverage Specialist", to:"#clients", c:"#ffe4dc"}, {t:"Print Designer", to:"#print", c:"#e3f7ea"}, {t:"UI/UX Designer", to:"#work", c:"#fde4f2"} ],
+  intro:     "I plan the social media, design the posts and prints, edit the videos, create with AI and cover events live.",
   photo:     "real-1",          /* your real photo, with its own background */
   /* cartoon of you: frames from far-left to far-right (face-00 … face-24) — her face follows the mouse */
   toon: { prefix:"face-", count:25 },
@@ -897,6 +914,8 @@ $('#heroGiant').textContent = DATA.shortName;
 $('#fullName').textContent = DATA.fullName;
 $('#roleTitle').innerHTML = `${esc(DATA.role[0])}<br><span class="pink">${esc(DATA.role[1])}</span>`;
 $('#intro').textContent = DATA.intro;
+$('#rme').src=IM('me-orbit'); $('#rme').alt=DATA.fullName+' cartoon';
+$('#rorb').innerHTML = (DATA.roles||[]).map(r=>`<a href="${r.to}" style="--c:${r.c}">${esc(r.t)}</a>`).join('');
 $('#resumeBtn').href = DATA.resume;
 $('#aboutTitle').innerHTML = `${esc(DATA.about.title[0])}<br><span class="pink">${esc(DATA.about.title[1])}</span>`;
 $('#aboutText').textContent = DATA.about.text;
@@ -1222,6 +1241,25 @@ lb.addEventListener('click', e => { if(e.target===lb) close(); });
 addEventListener('keydown', e => { if(!lb.classList.contains('on')) return; if(e.key==='Escape') close(); if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); });
 
 /* skills orbit around Nada, kept clear of the heading */
+
+/* roles orbit around her picture in the hero */
+{ const hero=$('#hero'), rc=[...document.querySelectorAll('#rorb a')]; let on=true, cw=[];
+  new IntersectionObserver(e=>{ on=e[0].isIntersecting; $('#rorb').style.opacity=on?1:0; }).observe(hero);
+  (function ro(t){ requestAnimationFrame(ro); if(!on||!rc.length) return;
+    const w=hero.clientWidth, sr=hero.getBoundingClientRect(); let cx,cy,ax,ay;
+    const ph=innerWidth<=640 ? $('#rme') : document.querySelector('#portrait .real');
+    if(!ph) return; const r=ph.getBoundingClientRect(); if(!r.width) return;
+    if(!cw.length) cw=rc.map(c=>c.offsetWidth);
+    const mx=Math.max(...cw);
+    cx=r.left-sr.left+r.width/2; cy=r.top-sr.top+r.height*(innerWidth<=640?.5:.45);
+    if(innerWidth<=640){ ax=w*.34; ay=r.height*.55; }
+    else { const lr=hero.querySelector('.L').getBoundingClientRect(); ax=Math.max(120, Math.min(r.width*.75, cx-(lr.right-sr.left)-mx/2-20, w-cx-mx/2-16)); ay=r.height*.5; }
+    rc.forEach((c,i)=>{ const a=t/7000+i*(Math.PI*2/rc.length), tilt=Math.sin(i*1.9)*.32;
+      const x=cx+Math.cos(a)*ax, y=cy+Math.sin(a)*ay*.35+tilt*ay, depth=Math.sin(a), s=.78+(depth+1)*.16;
+      const lx=Math.max(6,Math.min(w-cw[i]-6,x-cw[i]/2)); c.style.transform=`translate(${lx}px,${y-18}px) perspective(700px) rotateY(${-Math.cos(a)*30}deg) scale(${s})`;
+      c.style.zIndex=depth>0?12:2; c.style.opacity=depth>0?1:.4+(depth+1)*.45; c.style.filter=depth<-.4?'blur(1.4px)':'none'; c.style.pointerEvents=depth>-.2?'auto':'none'; });
+  })(0);
+}
 const chips=[...document.querySelectorAll('#orbit span')];
 (function orbit(t){
   const sec=$('#toolkit'), w=sec.clientWidth, h=sec.clientHeight, sr=sec.getBoundingClientRect();
